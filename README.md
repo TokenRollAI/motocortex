@@ -40,7 +40,7 @@ npx skills add TokenRollAI/motocortex --global
 | `interaction-design` | model | design, review, or implement interaction from user goals, mental models, and the full lifecycle of each action | task-adapted flow design, evidence-labeled review, verified UI change, or interaction spec |
 | `product-dogfood` | model | use a running product end-to-end like a real user and deliver candid feedback on functional design, interaction, UI craft, information density, and AI slop | prioritized product critique backed by live runtime evidence |
 | `study-codebase` | model | explain a project's purpose, architecture, dependencies, core implementation, and transferable lessons from source evidence | study note, proposed implementation exercise, GitHub Gist when requested |
-| `human-understanding` | model | adapt agent output to human knowledge, attention, and decision needs with progressive explanation and evidence fidelity | task-adapted answer, report, decision, explanation, or demonstration |
+| `human-understanding` | model | explain complex mechanisms, distill honest handoffs, frame decision trade-offs, or guide learning so a person truly understands and can act, regardless of medium | task-adapted answer, report, decision framing, explanation, or guided learning turn |
 
 `start-a-goal` is the single user-invoked entry point. The other ten are model-invoked disciplines: `grill` is used by `start-a-goal` when consequential decisions need clarification and also stands alone when uncertainty prevents useful progress; `agent-orchestration`, `demo-sketch-first`, `architecture-design`, `performance-optimization`, `better-prompt`, `interaction-design`, `product-dogfood`, `study-codebase`, and `human-understanding` are independent — the model selects them from their descriptions when a task genuinely needs them, and they do not call or depend on one another.
 
@@ -99,10 +99,6 @@ The study follows a representative user action through the source at an identifi
 
 The output is a standalone Markdown note in the user's language. When Gist delivery is requested, the skill publishes the completed note and verifies the uploaded content and visibility. It honors requested visibility and otherwise uses a secret Gist, which is unlisted but readable by anyone with the URL. Publishing requires an authenticated GitHub tool or CLI; if unavailable, the completed local note is preserved and publication is reported as blocked. A study request alone keeps delivery local.
 
-## How human-understanding works
-
-Match the response to the reader's actual task: answer, report, decision, or explanation. Preserve evidence and uncertainty while reducing cognitive load. For complex material, establish prerequisites, introduce meaningful changes in order, and choose the lightest useful representation. Joplo or another dynamic medium is optional; routine answers remain direct. Use the evaluation reference to test fidelity, comprehension, time to a correct decision, and transfer when learning matters.
-
 ## Design principles
 
 - **Explain why; leave room for judgment.** State intent, causal trade-offs, and observable completion. Fix a procedure only when its order is required for correctness, authorization, reproducibility, or the user's chosen process.
@@ -117,7 +113,7 @@ Match the response to the reader's actual task: answer, report, decision, or exp
 - **Interaction lowers cognitive cost.** Scale capability through restraint, opinionated defaults, and contextual or command-indexed depth rather than stacking features onto the screen; design each action as a full state lifecycle with cheap recovery; dogfood live flows across density and AI slop rather than judging screenshots.
 - **Products prove themselves in live use.** Experience a running product blind before reading its code; weigh feature closure, click tax, visual hierarchy, density for the surface's mode, and unchosen AI-slop defaults from real end-to-end journeys.
 - **Learning follows mechanisms.** Trace concrete behavior through source, explain design costs as well as benefits, and extract a small exercise that tests understanding.
-- **Understanding is the goal, not output volume.** Preserve decision-relevant meaning and evidence, sequence complexity, and use the least demanding medium that supports understanding.
+- **Understanding is the goal, not output volume.** Spend agent effort to protect human attention: preserve receipts, modality, and uncertainty, build causal mental models in dependency order, and keep communication principles independent of any specific medium.
 - **Files carry state.** Decisions, readiness risks, completion criteria, execution rules, and progress survive across agents and context windows.
 
 ## Repository structure
@@ -150,7 +146,7 @@ skills/
 │   ├── references/   # Gist publication and verification
 │   └── templates/    # source-backed study note and learning exercise
 └── human-understanding/
-    └── references/   # explanation patterns and evaluation
+    └── references/   # comprehension, fidelity, and non-regression evaluation
 ```
 
 `skills/` is the only distribution source of truth. Each skill keeps its decision-making discipline in `SKILL.md`, puts copyable artifact skeletons under `templates/`, and puts load-on-demand deep guidance under `references/`. All skill content is written in English.
