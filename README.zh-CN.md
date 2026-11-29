@@ -40,8 +40,9 @@ npx skills add TokenRollAI/motocortex --global
 | `interaction-design` | 模型触发 | 从用户目标、心智模型与每个动作的完整生命周期出发设计、审查或实现交互 | 按任务交付流程设计、标注证据类型的审查、已验证的 UI 改动或交互规格 |
 | `product-dogfood` | 模型触发 | 像真实用户一样端到端深度使用运行中的产品，从功能设计、交互、UI 质感、信息密度与 AI Slop 给出直接反馈 | 带运行态证据的优先级产品评审与改进建议 |
 | `study-codebase` | 模型触发 | 根据源码证据解释项目用途、架构、依赖、核心实现与可迁移的设计经验 | 学习笔记、小型实现练习提案、按需发布的 GitHub Gist |
+| `human-understanding` | 模型触发 | 在解释复杂机制、提炼进展交接、呈现决策取舍或引导学习时，以媒介无关的原则让人真正理解并行动，同时守住证据保真 | 按任务交付回答、汇报、决策框架、解释或引导式学习轮次 |
 
-`start-a-goal` 是唯一的用户触发入口。其余九个是模型触发的纪律：`grill` 在关键决策需要澄清时由 `start-a-goal` 拉入，也可以在不确定性妨碍有效推进时单独使用；`agent-orchestration`、`demo-sketch-first`、`architecture-design`、`performance-optimization`、`better-prompt`、`interaction-design`、`product-dogfood` 与 `study-codebase` 彼此独立——任务确实需要时，模型根据 description 选择它们，它们之间没有调用或依赖。
+`start-a-goal` 是唯一的用户触发入口。其余十个是模型触发的纪律：`grill` 在关键决策需要澄清时由 `start-a-goal` 拉入，也可以在不确定性妨碍有效推进时单独使用；`agent-orchestration`、`demo-sketch-first`、`architecture-design`、`performance-optimization`、`better-prompt`、`interaction-design`、`product-dogfood`、`study-codebase` 与 `human-understanding` 彼此独立——任务确实需要时，模型根据 description 选择它们，它们之间没有调用或依赖。
 
 ## start-a-goal 如何工作
 
@@ -88,6 +89,8 @@ npx skills add TokenRollAI/motocortex --global
 端到端深度试用 http://localhost:3000，从功能闭环、交互摩擦、UI 质感、信息密度和 AI Slop 直接给出反馈与改进建议。
 
 使用 study-codebase 调研 <仓库 URL 或本地路径>，解释核心设计，并把学习笔记发布为 GitHub Gist。
+
+从具体例子解释这个机制，按依赖顺序引入概念，并区分已验证事实与假设。
 ```
 
 ## study-codebase 如何工作
@@ -110,6 +113,7 @@ npx skills add TokenRollAI/motocortex --global
 - **交互是为了降低认知成本。** 用克制、有主张的默认值与命令/上下文按需展开承载能力，而不是往首屏堆叠功能；把每个动作设计成恢复成本低的完整状态生命周期；通过实机 dogfooding 检验流程、信息密度与 AI Slop，而不是看静态截图。
 - **产品要在真实使用中检验。** 先以无源码视角的真实用户走完端到端流程，再结合功能闭环、操作税、视觉层级、匹配场景的信息密度与未经打磨的 AI Slop 默认痕迹给出直接判断。
 - **学习沿着机制展开。** 用源码追踪具体行为，同时解释设计收益与代价，再提炼一个能检验理解的小型练习。
+- **理解才是目标，而非输出量。** 用 agent 的组织成本换取人类注意力：守住实证、模态与不确定性保真，按因果依赖序构建心智模型，并让沟通原则独立于具体传播媒介。
 - **用文件承载状态。** 决策、就绪风险、完成标准、执行规则和进度可以跨 agent、跨 context window 延续。
 
 ## 仓库结构
@@ -138,9 +142,11 @@ skills/
 ├── product-dogfood/
 │   ├── references/   # 五大评审透镜与 ego-lite 优先的浏览器探索规范
 │   └── templates/    # 优先级产品试用反馈骨架
-└── study-codebase/
-    ├── references/   # Gist 发布与核验
-    └── templates/    # 有源码证据的学习笔记与实现练习
+├── study-codebase/
+│   ├── references/   # Gist 发布与核验
+│   └── templates/    # 有源码证据的学习笔记与实现练习
+└── human-understanding/
+    └── references/   # 理解度、保真度与非回归评测
 ```
 
 `skills/` 是唯一的分发真源。每个 skill 在 `SKILL.md` 中保留判断纪律，把需要照抄的产物骨架放在 `templates/`，把按需加载的深度指南放在 `references/`。所有 skill 内容用英文书写。

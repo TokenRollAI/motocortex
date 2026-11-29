@@ -40,8 +40,9 @@ npx skills add TokenRollAI/motocortex --global
 | `interaction-design` | model | design, review, or implement interaction from user goals, mental models, and the full lifecycle of each action | task-adapted flow design, evidence-labeled review, verified UI change, or interaction spec |
 | `product-dogfood` | model | use a running product end-to-end like a real user and deliver candid feedback on functional design, interaction, UI craft, information density, and AI slop | prioritized product critique backed by live runtime evidence |
 | `study-codebase` | model | explain a project's purpose, architecture, dependencies, core implementation, and transferable lessons from source evidence | study note, proposed implementation exercise, GitHub Gist when requested |
+| `human-understanding` | model | explain complex mechanisms, distill honest handoffs, frame decision trade-offs, or guide learning so a person truly understands and can act, regardless of medium | task-adapted answer, report, decision framing, explanation, or guided learning turn |
 
-`start-a-goal` is the single user-invoked entry point. The other nine are model-invoked disciplines: `grill` is used by `start-a-goal` when consequential decisions need clarification and also stands alone when uncertainty prevents useful progress; `agent-orchestration`, `demo-sketch-first`, `architecture-design`, `performance-optimization`, `better-prompt`, `interaction-design`, `product-dogfood`, and `study-codebase` are independent — the model selects them from their descriptions when a task genuinely needs them, and they do not call or depend on one another.
+`start-a-goal` is the single user-invoked entry point. The other ten are model-invoked disciplines: `grill` is used by `start-a-goal` when consequential decisions need clarification and also stands alone when uncertainty prevents useful progress; `agent-orchestration`, `demo-sketch-first`, `architecture-design`, `performance-optimization`, `better-prompt`, `interaction-design`, `product-dogfood`, `study-codebase`, and `human-understanding` are independent — the model selects them from their descriptions when a task genuinely needs them, and they do not call or depend on one another.
 
 ## How start-a-goal works
 
@@ -88,6 +89,8 @@ Review this checkout flow's interaction: missing states, error recovery, undo, k
 Dogfood http://localhost:3000 end-to-end and give blunt feedback on missing workflow steps, interaction friction, UI craft, information density, and AI slop.
 
 Use study-codebase to study <repository URL or local path>, explain its core design, and publish the learning note as a GitHub Gist.
+
+Explain this mechanism from a concrete example, introduce prerequisites in order, and distinguish verified facts from assumptions.
 ```
 
 ## How study-codebase works
@@ -110,6 +113,7 @@ The output is a standalone Markdown note in the user's language. When Gist deliv
 - **Interaction lowers cognitive cost.** Scale capability through restraint, opinionated defaults, and contextual or command-indexed depth rather than stacking features onto the screen; design each action as a full state lifecycle with cheap recovery; dogfood live flows across density and AI slop rather than judging screenshots.
 - **Products prove themselves in live use.** Experience a running product blind before reading its code; weigh feature closure, click tax, visual hierarchy, density for the surface's mode, and unchosen AI-slop defaults from real end-to-end journeys.
 - **Learning follows mechanisms.** Trace concrete behavior through source, explain design costs as well as benefits, and extract a small exercise that tests understanding.
+- **Understanding is the goal, not output volume.** Spend agent effort to protect human attention: preserve receipts, modality, and uncertainty, build causal mental models in dependency order, and keep communication principles independent of any specific medium.
 - **Files carry state.** Decisions, readiness risks, completion criteria, execution rules, and progress survive across agents and context windows.
 
 ## Repository structure
@@ -138,9 +142,11 @@ skills/
 ├── product-dogfood/
 │   ├── references/   # five critique lenses and ego-lite-preferred web exploration
 │   └── templates/    # prioritized dogfood critique skeleton
-└── study-codebase/
-    ├── references/   # Gist publication and verification
-    └── templates/    # source-backed study note and learning exercise
+├── study-codebase/
+│   ├── references/   # Gist publication and verification
+│   └── templates/    # source-backed study note and learning exercise
+└── human-understanding/
+    └── references/   # comprehension, fidelity, and non-regression evaluation
 ```
 
 `skills/` is the only distribution source of truth. Each skill keeps its decision-making discipline in `SKILL.md`, puts copyable artifact skeletons under `templates/`, and puts load-on-demand deep guidance under `references/`. All skill content is written in English.
