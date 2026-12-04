@@ -6,7 +6,7 @@
 
 ## 分层：SKILL.md 只讲怎么想，模板单独放
 
-每个 `SKILL.md` 只写 **discipline（纪律与判断力）**——怎么想、怎么判定、边界在哪。要照抄的交付物骨架不写进 `SKILL.md`，而是放进该 skill 的 `templates/` 子目录（一个产物一个文件，如 `templates/VISION.md`）；`SKILL.md` 用一句话指向它。
+每个 `SKILL.md` 只写 **discipline（纪律与判断力）**——怎么想、怎么判定、边界在哪。要照抄的交付物骨架不写进 `SKILL.md`，而是放进该 skill 的 `templates/` 子目录（一个产物一个文件，如 `templates/GOAL.md`）；`SKILL.md` 用一句话指向它。
 
 判据（branch test）：`SKILL.md` 里每个分支都需要的内容 inline；只有产出文件时才照抄的骨架放进 `templates/`。这样 `SKILL.md` 保持可读，模板改动也不会搅动纪律。
 
@@ -14,8 +14,8 @@
 
 ## 两层 invocation
 
-- **user-invoked**（`disable-model-invocation: true`）：负责编排，由人明确触发。目前是 `start-a-goal`。
-- **model-invoked**（默认）：提供可复用纪律，由上层 skill 或模型按任务拉入。目前是 `grill`、`agent-orchestration`、`demo-sketch-first`、`architecture-design`、`performance-optimization`、`better-prompt`、`interaction-design`、`product-dogfood`、`study-codebase`、`human-understanding`。
+- **user-invoked**（`disable-model-invocation: true`）：负责编排，由人明确触发。目前是 `moto`。
+- **model-invoked**（默认）：提供可复用纪律，由上层 skill 或模型按任务拉入。目前是 `decision-gate`、`expert-panel`、`research-first`、`encode-lessons`、`agent-orchestration`、`architecture-design`、`interaction-design`、`product-dogfood`、`better-prompt`、`study-codebase`、`human-understanding`。
 - 硬约束：user-invoked 可以调用 model-invoked，永远不调用另一个 user-invoked。
 
 ## 语言

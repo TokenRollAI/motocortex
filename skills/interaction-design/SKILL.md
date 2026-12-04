@@ -8,9 +8,9 @@ description: >-
   CLI, or AI/agent interface: information architecture, anti-bloat feature
   restraint, density calibration, navigation, forms, tables and search, async
   and unknown-outcome states, error recovery and undo, microcopy and
-  localization, accelerators, accessibility, AI-slop elimination, or live UI
-  dogfooding. Do not use for backend-only changes that leave user-visible
-  states, flows, and density untouched.
+  localization, accelerators, accessibility, or AI-slop elimination. Do not use
+  for backend-only changes that leave user-visible states, flows, and density
+  untouched, or for a whole-product critique from live use alone.
 ---
 
 Good interaction minimizes cognitive and physical cost: users see system state immediately, predict what an action will do, execute it fast, and recover cheaply when things fail. Modern UI/UX craft achieves this through **restraint, opinionated defaults, and subtraction** — never by stacking a new tab, toolbar button, card, or settings toggle onto the screen for every new feature.
@@ -50,16 +50,12 @@ Every control and view is a state machine, not a happy-path screenshot:
 
 Keep hover, touch gestures, and color strictly supplementary: pair every capability with keyboard-operable semantic markup, logical focus order, polite vs assertive live announcements, non-drag pointer alternatives, and comfortable target sizes. Load [references/interaction-patterns.md](references/interaction-patterns.md) for component mechanics, [references/content-and-localization.md](references/content-and-localization.md) for microcopy and i18n, [references/cli.md](references/cli.md) for CLIs, and [references/ai-interaction.md](references/ai-interaction.md) for AI/agent UX or AI-generated UI constraints.
 
-## Dogfood live flows across function, density, and AI slop
+## Verify touched flows in the running interface
 
-Never sign off on JSX inspection or a static screenshot alone. Whenever a running build is reachable, **dogfood the live product end-to-end** as both a cold first-time user and a 10x/day repeat operator — preferring `ego-lite` (`ego-browser`, running `ego-browser skill` first) on web UIs for real rendering and shared-session fidelity, falling back cleanly to available browser automation if `ego-lite` is absent, and exercising interactive TTY plus piped non-TTY runs on CLIs:
-
-- Run a cold **5-second eye-order & 2-second region scan** before clicking: verify visual hierarchy matches the primary job and cut or merge regions, hollow widgets, or stacked features that fail to earn their keep.
-- Stress complete loops with realistic messy inputs across keyboard-only navigation, empty/slow/definite-error/unknown-timeout paths, reload survival, destructive undo/confirm gates, and local AI output repair.
-- Audit **information density** (fixing starvation density on operator views and overload/chrome noise on onboarding) and strip **AI slop** (unmotivated purple gradients, symmetrical 3-column icon-circle grids, nested card-in-card chrome, happy-talk banners, and vague `Submit`/`Get Started` copy).
+Never sign off on JSX inspection or a static screenshot alone. Whenever a running build is reachable, operate the flows you touched in the live interface (`ego-lite` preferred on web UIs when available; interactive TTY plus piped non-TTY runs on CLIs) as both a cold first-time user and a repeat operator, with realistic messy input, keyboard-only, through empty, slow, definite-error, and unknown-timeout states and across a reload. Confirm that visual hierarchy matches the primary job and density fits the surface mode, and strip **AI slop** (unmotivated purple gradients, symmetrical 3-column icon-circle grids, nested card-in-card chrome, happy-talk banners, and vague `Submit`/`Get Started` copy).
 
 Use [templates/INTERACTION-SPEC.md](templates/INTERACTION-SPEC.md) for specifications and [templates/INTERACTION-REVIEW.md](templates/INTERACTION-REVIEW.md) for reviews.
 
 ## Done when
 
-Scoped to touched flows: **Design** delivers anti-bloat object structure, complete state machines (including unknown outcomes), backend-honored undo/confirm policies, novice-to-expert paths, accessibility semantics, and explicit principle trade-offs. **Review** ranks concrete findings by `frequency x impact x persistence`, labels `observed | measured | predicted` evidence, calls out feature bloat, density mismatches, and AI slop directly, and gives convention-aligned fixes or cuts. **Implementation** proves all specified states, keyboard paths, density/craft bar, and data-preserving recovery in live dogfooding (`ego-lite` preferred on web), reporting any unexercised state explicitly.
+Scoped to touched flows: **Design** delivers anti-bloat object structure, complete state machines (including unknown outcomes), backend-honored undo/confirm policies, novice-to-expert paths, accessibility semantics, and explicit principle trade-offs. **Review** ranks concrete findings by `frequency x impact x persistence`, labels `observed | measured | predicted` evidence, calls out feature bloat, density mismatches, and AI slop directly, and gives convention-aligned fixes or cuts. **Implementation** proves all specified states, keyboard paths, density/craft bar, and data-preserving recovery in the running interface (`ego-lite` preferred on web), reporting any unexercised state explicitly.
