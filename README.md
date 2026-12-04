@@ -1,8 +1,8 @@
 # motocortex
 
-> TokenRollAI's in-house agent skills: clarify consequential choices, carry goals to verified completion, and explain the judgment behind architecture, performance, and prompt decisions.
+> TokenRollAI's in-house agent skills: one entry that turns a wish into verified results, with the human deciding values and the agent bringing expertise, evidence, and execution.
 
-**motocortex is the skills collection TokenRollAI builds for its own agent-driven development.** It is public and anyone is welcome to install it, but it encodes how we work rather than trying to serve every workflow: opinionated defaults, evidence-gated progress, and files — not conversation memory — carrying all state. Expect it to evolve with our practice, including breaking changes.
+**motocortex is the skills collection TokenRollAI builds for its own agent-driven development.** It is public and anyone is welcome to install it, but it encodes how we work rather than trying to serve every workflow: the human owns values and direction, agents bring the expertise and the proof, and every correction becomes a durable rule. Expect it to evolve with our practice, including breaking changes.
 
 Read in another language: [简体中文](./README.zh-CN.md)
 
@@ -30,63 +30,77 @@ npx skills add TokenRollAI/motocortex --global
 
 | skill | invocation | responsibility | artifacts |
 |---|---|---|---|
-| `start-a-goal` | user | carry a goal to verified completion with resumable execution documents and evidence | `VISION.md`, `DOR.md`, `DOD.md`, `LOOP.md`, `PROGRESS.md` |
-| `grill` | model | resolve consequential open decisions and record assumptions and deferred questions | `DECISIONS.md` |
-| `agent-orchestration` | model | coordinate or execute authorized multi-agent work with intent-locked briefs, proactive worker escalation, and functional verification without defensive bloat | worker brief, escalation/completion report, verified slice |
-| `demo-sketch-first` | model | align on new features, moderately complex UI/UX interactions, and data-pipeline architectures before coding with visual Joplo demos, Diagram traces, and live `feedback watch` | playable Joplo UI/Diagram demo with live feedback, plus sketch plan or applied decisions when applicable |
+| `moto` | user | the single entry for any task: read the wish, size the problem, pull in the right discipline, and deliver verified results | playback, evidence-backed report; `GOAL.md` and `PROGRESS.md` when work outlives the context |
+| `decision-gate` | model | keep out what evidence can settle and make what reaches the user cheap to judge: concrete or playable options, evidence, and a recommendation | structured question or decision brief, `DECISIONS.md` |
+| `expert-panel` | model | convene one expert per field as subagents in isolated contexts, with fields discovered without anchoring on the user's wording, work their disagreements through rounds of discussion, and merge the outcome under one owner | field roster, scout and expert briefs, open-points ledger, a synthesis showing what each field changed |
+| `research-first` | model | ground consequential work in primary sources, what a top practitioner would do unasked, and disconfirming evidence, then turn findings into experiments | findings with labeled evidence and a next experiment |
+| `encode-lessons` | model | turn a correction or repeated mistake into a durable rule, encoded at the strongest level that works | structural fix, check, or written rule, plus a rule table |
+| `agent-orchestration` | model | coordinate or execute authorized multi-agent work with intent-locked briefs, raced attempts on contested designs, proactive worker escalation, and functional verification without defensive bloat | worker brief, escalation/completion report, verified slice |
 | `architecture-design` | model | design or review architecture, technology choices, boundaries, and evolution without speculative complexity | task-adapted decision, design, or review |
-| `performance-optimization` | model | design, diagnose, optimize, or review performance from workload goals and evidence | task-adapted strategy, diagnosis, or verified change |
-| `better-prompt` | model | draft, diagnose, or optimize prompts with focused domain guidance | optimized prompt, runtime notes, minimal evals |
 | `interaction-design` | model | design, review, or implement interaction from user goals, mental models, and the full lifecycle of each action | task-adapted flow design, evidence-labeled review, verified UI change, or interaction spec |
 | `product-dogfood` | model | use a running product end-to-end like a real user and deliver candid feedback on functional design, interaction, UI craft, information density, and AI slop | prioritized product critique backed by live runtime evidence |
+| `better-prompt` | model | draft, diagnose, or optimize prompts with focused domain guidance | optimized prompt, runtime notes, minimal evals |
 | `study-codebase` | model | explain a project's purpose, architecture, dependencies, core implementation, and transferable lessons from source evidence | study note, proposed implementation exercise, GitHub Gist when requested |
 | `human-understanding` | model | explain complex mechanisms, distill honest handoffs, frame decision trade-offs, or guide learning so a person truly understands and can act, regardless of medium | task-adapted answer, report, decision framing, explanation, or guided learning turn |
 
-`start-a-goal` is the single user-invoked entry point. The other ten are model-invoked disciplines: `grill` is used by `start-a-goal` when consequential decisions need clarification and also stands alone when uncertainty prevents useful progress; `agent-orchestration`, `demo-sketch-first`, `architecture-design`, `performance-optimization`, `better-prompt`, `interaction-design`, `product-dogfood`, `study-codebase`, and `human-understanding` are independent — the model selects them from their descriptions when a task genuinely needs them, and they do not call or depend on one another.
+`moto` is the single user-invoked entry point. The other eleven are model-invoked disciplines: `moto` pulls them in as the task requires, and each also triggers on its own when a task matches its description. They are independent of one another — none calls or depends on another, so installing a subset still works.
 
-## How start-a-goal works
+## How moto works
 
 ```text
-current goal
-└── start-a-goal
-    ├── reconcile intent and existing execution state
-    ├── clarify consequential choices as needed → grill → DECISIONS.md
-    ├── maintain the package → VISION + DOR + DOD + LOOP + PROGRESS
-    └── advance authorized work → verify outcomes or expose blockers
+/moto <wish>
+├── read the wish      → goal · hard constraints · suggested solutions · assumptions
+├── play it back       → a few lines, including fields you did not name, then keep going
+├── size the problem   → expertise breadth · research depth · alternatives · verification strength
+├── route by shape     → defect · new behavior · interface · open-ended improvement · ...
+│                        pulling in expert-panel, research-first, decision-gate, ...
+├── proceed or pause   → reversible work proceeds; irreversible or user-owned forks go to the user
+└── prove and report   → evidence on the real artifact; only decisions that need you
 ```
 
-Existing documents are checked against the current goal and project state before reuse. Matching packages resume; missing or stale documents are repaired from supported decisions, and unrelated goals stay in separate directories. The five execution documents preserve `VISION.md` (outcomes and scope), `DOR.md` (readiness gaps and dependencies), `DOD.md` (acceptance and evidence), `LOOP.md` (execution judgment and completion conditions), and `PROGRESS.md` (current state and evidence history).
+Four ideas shape the entry:
 
-These are responsibilities, not mandatory stages. Rather than running heavyweight reviews on every turn, execution advances from a working demo slice to implementation, functional verification, consolidating major stage work, and deep architectural review once real behavior and boundaries are proven in running code. Required regression must pass for the final state before completion; a blocked handoff remains unfinished work.
+- **A wish is a hypothesis.** What you asked for is sorted into the goal, the constraints you fixed, and the solutions you merely suggested. The agent may challenge any of it with evidence, and may swap a suggested mechanism when the swap is reversible, but the goal and constraints change only by your word.
+- **Depth follows the problem.** A typo fix gets done, proven, and reported in two lines. Reworking a whole experience gets cross-field research, competing versions you can try, and stronger verification. You never have to say which fields to consult or how deep to go.
+- **Your knowledge is not the ceiling.** When a problem spans several fields, each gets its own expert in a separate context that never sees your suggested solution, so the fields you did not know to mention still shape the result, and the report shows what each one changed.
+- **Your attention is the budget.** Reversible work proceeds without asking. You are interrupted only for irreversible actions and value judgments, and each interruption arrives with concrete options, evidence, and a recommendation.
+
+A task that finishes in one sitting writes no documents. Work that spans sessions, agents, or unattended hours keeps `GOAL.md` (intent, fixed constraints, open hypotheses, and what done means with its proof) and `PROGRESS.md` (current state, evidence, next move), with settled forks in `DECISIONS.md`. Existing packages are reconciled against the current request and repository before reuse.
 
 ## How to use it
 
-After installation, hand your agent a rough goal:
+After installation, put `/moto` in front of whatever you want:
 
 ```text
-Use start-a-goal to take this to done: <your goal>
+/moto retries are sending users two notifications
+
+/moto I want a first-time creator to end up with a character they want to keep refining, without taking control away from experienced creators
+
+/moto I'm going to bed. Work through the remaining items in this goal and don't stop
 ```
 
-Some hosts expose user-invoked skills as slash commands, so the same action may appear as `/start-a-goal`. Answer consequential clarification questions when needed and let the agent carry the goal forward. Existing decisions and authorization are reused. If the host ends execution before completion, resume through its supported continuation mechanism; the package preserves the current state.
+On hosts without slash commands, say `Use moto: <your wish>`. Correct the playback if it misread you, answer the decisions it brings, and let it carry the rest. If the host ends execution before completion, resume through its continuation mechanism; the goal package preserves the state.
 
 The model-invoked disciplines trigger on their own when a task matches their descriptions, or on request:
 
 ```text
-Use grill to settle the decisions that matter before we commit to this idea.
+Before we commit to this, bring me only the decisions that are mine to make, with options I can try.
+
+Convene the experts this redesign needs, including fields I haven't thought of, and show me what each one changes.
+
+Research how creators actually build characters today from their own forum threads and tutorials, look for evidence against my assumption, and tell me what to prototype.
+
+That's the second time I've had to say this. Make it impossible to get wrong again.
 
 Split this cross-module change across focused workers with shared context, resolve mid-flight contract questions yourself, and verify functionality end-to-end without premature review churn.
 
-Build a visual Joplo demo for global voice input with plain user-situation cases, trace the data pipeline with a Diagram, verify rendered storyboards, and watch my board feedback live.
-
 Review this service boundary and recommend the simplest architecture that meets these quality requirements.
-
-Diagnose this latency regression, establish a representative baseline, and keep only improvements the evidence supports.
-
-Rewrite this prompt around intent, reasons, and judgment; give me concrete checks for whether behavior improves.
 
 Review this checkout flow's interaction: missing states, error recovery, undo, keyboard access, and expert shortcuts.
 
 Dogfood http://localhost:3000 end-to-end and give blunt feedback on missing workflow steps, interaction friction, UI craft, information density, and AI slop.
+
+Rewrite this prompt around intent, reasons, and judgment; give me concrete checks for whether behavior improves.
 
 Use study-codebase to study <repository URL or local path>, explain its core design, and publish the learning note as a GitHub Gist.
 
@@ -101,47 +115,52 @@ The output is a standalone Markdown note in the user's language. When Gist deliv
 
 ## Design principles
 
-- **Explain why; leave room for judgment.** State intent, causal trade-offs, and observable completion. Fix a procedure only when its order is required for correctness, authorization, reproducibility, or the user's chosen process.
-- **Look up facts; surface consequential choices.** Inspect relevant context and ask where the answer changes the work. Handle ordinary reversible choices within existing intent and authorization.
-- **Do not re-litigate settled choices.** Existing stacks and conventions are recorded and reused.
+- **Humans judge values; agents bring expertise; structure provides reliability.** The user decides who the product is for, which way to lean when goals conflict, and what is unacceptable. Everything evidence or an experiment can settle is the agent's to settle.
+- **A wish is a hypothesis, not a specification.** Separate the goal from the solutions suggested in passing. Challenge with evidence; leave direction with the user.
+- **Depth follows the problem.** Expertise breadth, research depth, alternatives, and verification strength scale with uncertainty, blast radius, and reversibility, and stop when more work would not change the result.
+- **The problem picks the experts.** Fields are discovered from the goal, not from what the user happened to mention; each expert forms its first answer in its own context without seeing the suggested solution, disagreements between fields are worked through rounds until no position moves, and one owner merges the outcome.
+- **The world tests what the model believes.** Model knowledge generates hypotheses; primary sources, disconfirming evidence, and experiments decide them.
+- **Earn every interruption.** Reversible work proceeds and is presented afterward. A question reaches the user only when it is theirs alone, with concrete or playable options, evidence, and a recommendation.
+- **Say it once.** A correction is classified by reach and encoded at the strongest level that works — structure, then checks, then tests, with written rules last.
 - **Checking off means evidence.** Acceptance requires observed results from a command, repeatable user procedure, or explicit human review. Failed required regression prevents completion; weakening the goal cannot make an implementation correct.
-- **Orchestration aligns intent, not ceremony.** Gather shared context once before splitting work, have one owner align on a demo first when building from scratch or introducing a moderately complex UI/UX interaction, drive implementation slices straight to end-to-end functional verification without defensive or unit-test bloat, escalate genuine ambiguity back to the coordinator, and save heavyweight review for stage integration.
-- **Sketches show expected behavior and data flow before code.** Before building from scratch or coding moderately complex UI/UX interactions, demonstrate expected behavior visually in Joplo using plain user-situation titles, trace technical architecture and end-to-end data pipelines with Diagrams when applicable, verify rendered frames and live playback, and keep `joplo feedback watch` receiving when handing over the board.
+- **Explain why; leave room for judgment.** State intent, causal trade-offs, and observable completion. Fix a procedure only when its order is required for correctness, authorization, reproducibility, or the user's chosen process.
+- **Orchestration aligns intent, not ceremony.** Gather shared context once before splitting work, keep design and acceptance with one owner, race independent attempts only where being wrong is expensive, drive slices straight to end-to-end functional verification, and save heavyweight review for stage integration.
 - **Architecture starts with forces, not patterns.** Business outcomes, quality scenarios, constraints, and credible change determine structure and technology; every layer and extension point must pay for itself.
-- **Performance is behavior under load.** Define the workload and target, find the real constraint, then choose the transformation whose trade-offs fit the evidence.
-- **Prompts are contracts, not incantations.** Keep the portable core lean, add guidance only when it changes behavior, and validate it on representative cases.
-- **Interaction lowers cognitive cost.** Scale capability through restraint, opinionated defaults, and contextual or command-indexed depth rather than stacking features onto the screen; design each action as a full state lifecycle with cheap recovery; dogfood live flows across density and AI slop rather than judging screenshots.
+- **Interaction lowers cognitive cost.** Scale capability through restraint, opinionated defaults, and contextual or command-indexed depth rather than stacking features onto the screen; design each action as a full state lifecycle with cheap recovery.
 - **Products prove themselves in live use.** Experience a running product blind before reading its code; weigh feature closure, click tax, visual hierarchy, density for the surface's mode, and unchosen AI-slop defaults from real end-to-end journeys.
+- **Prompts are contracts, not incantations.** Keep the portable core lean, add guidance only when it changes behavior, and validate it on representative cases.
 - **Learning follows mechanisms.** Trace concrete behavior through source, explain design costs as well as benefits, and extract a small exercise that tests understanding.
 - **Understanding is the goal, not output volume.** Spend agent effort to protect human attention: preserve receipts, modality, and uncertainty, build causal mental models in dependency order, and keep communication principles independent of any specific medium.
-- **Files carry state.** Decisions, readiness risks, completion criteria, execution rules, and progress survive across agents and context windows.
+- **Files carry state only when work outlives the context.** Intent, completion criteria, decisions, and progress survive across agents and context windows; short tasks write nothing.
 
 ## Repository structure
 
 ```text
 skills/
-├── start-a-goal/
-│   ├── SKILL.md      # goal ownership and execution judgment
-│   └── templates/    # VISION, DOR, DOD, LOOP, PROGRESS skeletons
-├── grill/
-│   └── templates/    # durable decision record
+├── moto/
+│   ├── SKILL.md      # the entry: wish reading, sizing, routing, autonomy, proof
+│   └── templates/    # GOAL and PROGRESS skeletons for long-running work
+├── decision-gate/
+│   └── templates/    # decision brief and durable decision record
+├── expert-panel/
+│   └── templates/    # scout brief, expert brief, follow-up round, open-points ledger
+├── research-first/
+│   └── templates/    # findings skeleton with labeled evidence
+├── encode-lessons/
+│   └── templates/    # rule table pairing each rule with its enforcement
 ├── agent-orchestration/
 │   ├── references/   # hc, subagent, and worktree dispatch mechanics
 │   └── templates/    # worker brief and escalation/completion report skeletons
-├── demo-sketch-first/
-│   ├── references/   # naming contrasts, visual stage craft, and live feedback watch
-│   └── templates/    # pre-code feature sketch plan skeleton
 ├── architecture-design/
-├── performance-optimization/
-├── better-prompt/
-│   ├── references/   # domain guides, model adaptation, evaluation
-│   └── templates/    # prompt delivery skeleton
 ├── interaction-design/
 │   ├── references/   # modern restraint cases, patterns, evaluation, CLI, i18n, AI
 │   └── templates/    # interaction spec and review skeletons
 ├── product-dogfood/
 │   ├── references/   # five critique lenses and ego-lite-preferred web exploration
 │   └── templates/    # prioritized dogfood critique skeleton
+├── better-prompt/
+│   ├── references/   # domain guides, model adaptation, evaluation
+│   └── templates/    # prompt delivery skeleton
 ├── study-codebase/
 │   ├── references/   # Gist publication and verification
 │   └── templates/    # source-backed study note and learning exercise

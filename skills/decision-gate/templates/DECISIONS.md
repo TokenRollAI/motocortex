@@ -15,7 +15,7 @@ Maintain a compact, durable record of choices for the active goal. Update entrie
 
 ## Settled decisions
 
-- <Choice made | rationale and accepted trade-off | authority (user instruction or delegated scope)>
+- <Choice made | rationale and accepted trade-off | authority (user instruction or delegated scope) | one-time call or standing preference>
 
 ## Working assumptions
 
