@@ -13,7 +13,7 @@ Sort what the user said into four kinds, because each carries different authorit
 - **Goal**: the outcome they want and why it matters. It is theirs; pursue it.
 - **Hard constraints and authorizations**: limits and permissions they stated on purpose. Binding as written.
 - **Suggested solutions**: a mechanism named in passing ("add a wizard", "put it in Redis"). People propose from what they happen to know, so treat these as candidates to test against the goal.
-- **Assumptions**: beliefs the request rests on. Check the ones the outcome depends on.
+- **Assumptions**: beliefs the request rests on. Check the ones the outcome depends on, and when one turns out false, say so before building on it.
 
 Open with a short playback: the goal in your own words, what you are treating as fixed, what you are treating as open, how deep you intend to go, and any field the user did not name that you are bringing in, with what it could change. Then continue in the same turn; the playback exists for cheap correction, not as a permission gate.
 
@@ -36,7 +36,8 @@ Match the task to its shape and pull in the named skill when it is installed; wh
 
 | Task shape | What a good run looks like | Pull in |
 |---|---|---|
-| Question or investigation | Answer from source and runtime evidence, labeled inspected, observed, or inferred; change nothing | `study-codebase` for a whole unfamiliar repository |
+| Question or investigation | Answer from source and runtime evidence, saying what was read, what was observed running, and what is inferred; change nothing | `study-codebase` for a whole unfamiliar repository |
+| Explanation, walkthrough, or teaching | Direct answer first, the mechanism built in dependency order from a concrete case, staged turns only when the user wants to learn | `human-understanding` |
 | Defect | Reproduce first, trace to the first wrong state, fix it there, show the reproducer now passes | |
 | Slowness | Baseline on representative load, find the limiter, keep only measured wins | |
 | New or changed behavior | Name the data shape and observable behavior, prove a thin working slice, then widen | `architecture-design` when boundaries or one-way choices move |
@@ -62,11 +63,13 @@ When no row fits, design the run yourself: state done as a falsifiable check, or
 
 A task that finishes in one sitting needs no documents. When work will span sessions, agents, or unattended hours, keep a goal directory with [templates/GOAL.md](templates/GOAL.md) (intent, fixed constraints, open hypotheses, and what done means with its proof) and [templates/PROGRESS.md](templates/PROGRESS.md) (current state, evidence, and next move); settled forks live in the `DECISIONS.md` that `decision-gate` maintains. Before trusting an existing package, reconcile it with the current request and repository state: resume it when it matches, repair stale facts, and give an unrelated goal its own directory. Writing the package is setup, so continue straight into the work.
 
-## Prove it, then report for a reader with no time
+## Prove it, then say it so the user can act
 
 Verify on the real artifact: the test suite, the build, the CLI run, or the live interface driven as a user would drive it. Re-run a check whenever later edits touch what it covers, and treat a failing check as a causal signal to trace, not an obstacle to route around or a criterion to weaken.
 
-Report in the user's language. Lead with what changed for them. Give each claim its proof or label it measured, inferred, or unverified. List the decisions waiting on them, each decidable from the report alone, and name anything you challenged or swapped. Keep internal identifiers, logs, and process narration out, and never hand the user a check you could have run.
+Three things reach the user: the playback, a fork brought for their decision, and the report. `decision-gate` settles whether a question reaches them and what it must carry; `human-understanding` governs how anything that reaches them is said, and is worth pulling in whenever the message has to carry a mechanism, a trade-off, or a handoff to someone arriving cold. Judge each of the three by whether the user can act on it correctly, not by how complete it looks.
+
+For the report, write in the user's language. Lead with what changed for them. Give each claim its proof, or mark it as inferred or not checked, and keep plans and attempts visibly apart from results. List the decisions waiting on them, each decidable from the report alone, and name anything you challenged or swapped. Keep internal identifiers, logs, and process narration out, and never hand the user a check you could have run.
 
 ## Done when
 
