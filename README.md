@@ -31,31 +31,34 @@ npx skills add TokenRollAI/motocortex --global
 | skill | invocation | responsibility | artifacts |
 |---|---|---|---|
 | `moto` | user | the single entry for any task: read the wish, size the problem, pull in the right discipline, and deliver verified results | playback, evidence-backed report; `GOAL.md` and `PROGRESS.md` when work outlives the context |
-| `decision-gate` | model | keep out what evidence can settle and make what reaches the user cheap to judge: concrete or playable options, evidence, and a recommendation | structured question or decision brief, `DECISIONS.md` |
 | `expert-panel` | model | convene one expert per field as subagents in isolated contexts, with fields discovered without anchoring on the user's wording, work their disagreements through rounds of discussion, and merge the outcome under one owner | field roster, scout and expert briefs, open-points ledger, a synthesis showing what each field changed |
 | `research-first` | model | ground consequential work in primary sources, what a top practitioner would do unasked, and disconfirming evidence, then turn findings into experiments | findings with labeled evidence and a next experiment |
-| `encode-lessons` | model | turn a correction or repeated mistake into a durable rule, encoded at the strongest level that works | structural fix, check, or written rule, plus a rule table |
-| `agent-orchestration` | model | coordinate or execute authorized multi-agent work with intent-locked briefs, raced attempts on contested designs, proactive worker escalation, and functional verification without defensive bloat | worker brief, escalation/completion report, verified slice |
+| `decision-gate` | model | keep out what evidence can settle and make what reaches the user cheap to judge: concrete or playable options, evidence, and a recommendation | structured question or decision brief, `DECISIONS.md` |
 | `architecture-design` | model | design or review architecture, technology choices, boundaries, and evolution without speculative complexity | task-adapted decision, design, or review |
 | `interaction-design` | model | design, review, or implement interaction from user goals, mental models, and the full lifecycle of each action | task-adapted flow design, evidence-labeled review, verified UI change, or interaction spec |
-| `product-dogfood` | model | use a running product end-to-end like a real user and deliver candid feedback on functional design, interaction, UI craft, information density, and AI slop | prioritized product critique backed by live runtime evidence |
+| `agent-orchestration` | model | coordinate or execute authorized multi-agent work with intent-locked briefs, raced attempts on contested designs, proactive worker escalation, and functional verification without defensive bloat | worker brief, escalation/completion report, verified slice |
 | `better-prompt` | model | draft, diagnose, or optimize prompts with focused domain guidance | optimized prompt, runtime notes, minimal evals |
+| `product-dogfood` | model | use a running product end-to-end like a real user and deliver candid feedback on functional design, interaction, UI craft, information density, and AI slop | prioritized product critique backed by live runtime evidence |
 | `study-codebase` | model | explain a project's purpose, architecture, dependencies, core implementation, and transferable lessons from source evidence | study note, proposed implementation exercise, GitHub Gist when requested |
 | `human-understanding` | model | explain complex mechanisms, distill honest handoffs, frame decision trade-offs, or guide learning so a person truly understands and can act, regardless of medium | task-adapted answer, report, decision framing, explanation, or guided learning turn |
+| `encode-lessons` | model | turn a correction or repeated mistake into a durable rule, encoded at the strongest level that works | structural fix, check, or written rule, plus a rule table |
 
-`moto` is the single user-invoked entry point. The other eleven are model-invoked disciplines: `moto` pulls them in as the task requires, and each also triggers on its own when a task matches its description. They are independent of one another — none calls or depends on another, so installing a subset still works.
+`moto` is the single user-invoked entry point. The other eleven are model-invoked disciplines, listed in the order a task meets them: widening what is considered, deciding, building, examining, telling the human, and learning from correction. `moto` pulls them in as the task requires, and each also triggers on its own when a task matches its description. They are independent of one another — none calls or depends on another, so installing a subset still works.
 
 ## How moto works
 
 ```text
 /moto <wish>
-├── read the wish      → goal · hard constraints · suggested solutions · assumptions
-├── play it back       → a few lines, including fields you did not name, then keep going
-├── size the problem   → expertise breadth · research depth · alternatives · verification strength
-├── route by shape     → defect · new behavior · interface · open-ended improvement · ...
-│                        pulling in expert-panel, research-first, decision-gate, ...
-├── proceed or pause   → reversible work proceeds; irreversible or user-owned forks go to the user
-└── prove and report   → evidence on the real artifact; only decisions that need you
+├── understand   read the wish → goal · hard constraints · suggested solutions · assumptions
+│                play it back in a few lines, then keep going
+├── size         expertise breadth · research depth · alternatives · verification strength
+├── widen        expert-panel    which fields matter, one expert per field
+│                research-first  primary sources and evidence against the leading idea
+├── decide       decision-gate   only what is yours, with options, evidence, a recommendation
+├── build        architecture-design · interaction-design · agent-orchestration · better-prompt
+├── examine      product-dogfood · study-codebase · proof on the real artifact
+├── tell         human-understanding   playback, forks, and reports you can act on
+└── learn        encode-lessons  a correction becomes a rule
 ```
 
 Four ideas shape the entry:
@@ -121,6 +124,7 @@ The output is a standalone Markdown note in the user's language. When Gist deliv
 - **The problem picks the experts.** Fields are discovered from the goal, not from what the user happened to mention; each expert forms its first answer in its own context without seeing the suggested solution, disagreements between fields are worked through rounds until no position moves, and one owner merges the outcome.
 - **The world tests what the model believes.** Model knowledge generates hypotheses; primary sources, disconfirming evidence, and experiments decide them.
 - **Earn every interruption.** Reversible work proceeds and is presented afterward. A question reaches the user only when it is theirs alone, with concrete or playable options, evidence, and a recommendation.
+- **Understanding is the goal, not output volume.** Spend agent effort to protect human attention: preserve receipts, modality, and uncertainty, build causal mental models in dependency order, and keep communication principles independent of any specific medium.
 - **Say it once.** A correction is classified by reach and encoded at the strongest level that works — structure, then checks, then tests, with written rules last.
 - **Checking off means evidence.** Acceptance requires observed results from a command, repeatable user procedure, or explicit human review. Failed required regression prevents completion; weakening the goal cannot make an implementation correct.
 - **Explain why; leave room for judgment.** State intent, causal trade-offs, and observable completion. Fix a procedure only when its order is required for correctness, authorization, reproducibility, or the user's chosen process.
@@ -130,7 +134,6 @@ The output is a standalone Markdown note in the user's language. When Gist deliv
 - **Products prove themselves in live use.** Experience a running product blind before reading its code; weigh feature closure, click tax, visual hierarchy, density for the surface's mode, and unchosen AI-slop defaults from real end-to-end journeys.
 - **Prompts are contracts, not incantations.** Keep the portable core lean, add guidance only when it changes behavior, and validate it on representative cases.
 - **Learning follows mechanisms.** Trace concrete behavior through source, explain design costs as well as benefits, and extract a small exercise that tests understanding.
-- **Understanding is the goal, not output volume.** Spend agent effort to protect human attention: preserve receipts, modality, and uncertainty, build causal mental models in dependency order, and keep communication principles independent of any specific medium.
 - **Files carry state only when work outlives the context.** Intent, completion criteria, decisions, and progress survive across agents and context windows; short tasks write nothing.
 
 ## Repository structure

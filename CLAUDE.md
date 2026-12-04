@@ -15,7 +15,7 @@
 ## 两层 invocation
 
 - **user-invoked**（`disable-model-invocation: true`）：负责编排，由人明确触发。目前是 `moto`。
-- **model-invoked**（默认）：提供可复用纪律，由上层 skill 或模型按任务拉入。目前是 `decision-gate`、`expert-panel`、`research-first`、`encode-lessons`、`agent-orchestration`、`architecture-design`、`interaction-design`、`product-dogfood`、`better-prompt`、`study-codebase`、`human-understanding`。
+- **model-invoked**（默认）：提供可复用纪律，由上层 skill 或模型按任务拉入。目前是 `expert-panel`、`research-first`、`decision-gate`、`architecture-design`、`interaction-design`、`agent-orchestration`、`better-prompt`、`product-dogfood`、`study-codebase`、`human-understanding`、`encode-lessons`。
 - 硬约束：user-invoked 可以调用 model-invoked，永远不调用另一个 user-invoked。
 
 ## 语言
