@@ -1,15 +1,15 @@
-# Usability Evidence and Evaluation
+# Evaluating usability
 
-Match evaluation cost to decision risk, and never conflate an evaluator's heuristic prediction with observed user behavior.
+Choose evidence according to the decision. A walkthrough can reveal a blocked action. Estimating how many people are affected usually requires other evidence.
 
-## Selecting discriminating evidence
+## Match the method to the uncertainty
 
-Mine existing behavioral traces before commissioning new studies: funnel drop-offs and rage-clicks/undos show *where* friction concentrates (though traffic spikes can reflect misrouted navigation rather than demand), while support tickets and zero-result queries expose the exact vocabulary gap between user mental models and system labels.
+Use existing traces to locate friction. Abandonment, repeated clicks, retries, and immediate undo can identify a place to investigate. Support requests and searches with no results often reveal the words people expected. A heavily visited page might also reflect confusing navigation.
 
-Choose active methods by the unknown: **contextual inquiry** (watching real work in situ) before inventing a workflow; **iterative small-sample task walkthroughs** across each distinct persona to expose dominant comprehension and flow blockers rapidly; **card sorting / tree testing** to validate object hierarchy; and **controlled quantitative runs or production A/B telemetry** when sizing prevalence or comparing close contenders. State sample composition and blind spots explicitly whenever reporting findings.
+Watch people do their own work to understand an unfamiliar workflow. Try representative tasks with each relevant group to see where understanding breaks down. Use card sorting or tree testing for navigation and controlled comparisons or production measurements for prevalence. Describe who was observed, under what conditions, and who is missing.
 
-## Severity calibration and comparative metrics
+## Explain severity
 
-Heuristic inspection is fast, cheap, and noisy across single raters: synthesize independent passes where stakes are high, and rate every issue across three orthogonal axes — **frequency** (share of users exposed), **impact** (cost to overcome or recover), and **persistence** (whether knowing the quirk eliminates future hits or leaves a permanent tax) on a `0` (non-issue) to `4` (ship-blocker) scale, letting observed task failure override predicted severity.
+Consider exposure, impact, and persistence together. A confusing label may slow a newcomer once. A focus reset may cost an experienced operator several keystrokes on every row. A rare unrecoverable loss may warrant the highest priority. Let observed failures update tentative predictions.
 
-Anchor quantitative comparisons against a baseline measured identically across the dimension at stake: **effectiveness** (completion, error, and clean recovery rates), **efficiency** (time on task, step/click count, backtracking), **post-task ease**, and **production friction signals** (abandonment, immediate undo rate, repeated retries, zero-result searches). Report every finding tied to persona, task, evidence class (`observed | measured | predicted`), causal mechanism, and convention-aligned fix.
+For reviews, use S4 for a blocker or severe loss, S3 for major disruption, S2 for recoverable friction, and S1 for a small refinement. Label evidence as observed, measured, or predicted. When comparing designs, hold the task and starting data constant. Choose a relevant measure such as completion, recovery, errors, elapsed time, backtracking, or reported ease. Explain the change that could improve the result.

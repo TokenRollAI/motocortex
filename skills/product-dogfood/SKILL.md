@@ -1,54 +1,37 @@
 ---
 name: product-dogfood
 description: >-
-  Operate a live product end-to-end like a real user and deliver candid,
-  evidence-backed critique across functional design, interaction, UI craft,
-  information density, and AI slop. Use when asked to dogfood, try out, walk
-  through, experience deeply, or audit a running web app, desktop surface, CLI,
-  or workflow from a product and user perspective to expose what feels broken,
-  hollow, tedious, sparse, noisy, or templated. Do not use for pre-build
-  interaction specs, implementing UI edits without live product usage, static
-  code or architecture review, or automated test-suite authoring.
+  Try a running product as a first-time and returning user and give candid,
+  prioritized feedback from live evidence. Use when asked to dogfood, explore,
+  walk through, or audit a web app, desktop product, CLI, or workflow for
+  missing capabilities, interaction friction, visual craft, information
+  density, or generic design and copy.
 ---
 
-Code inspection and static screenshots hide what a product actually feels like to learn, operate at speed, and trust. Dogfooding means driving the running product cold with real user goals, feeling every broken loop, extra click, misweighted viewport, and unedited generator tell firsthand, then turning that evidence into blunt, prioritized product cuts and fixes.
+Find out whether someone can get the promised result and would want to repeat the experience. Start with a real task and follow it until the person can use the result or explain exactly where they got stuck.
 
-## Walk the live product blind before touching source
+## Preserve the first encounter
 
-Reading routes, schemas, or components beforehand plants an insider's mental model and masks confusing onboarding, leaky internal naming, and missing signifiers. Enter the live product cold first. Within the first five seconds on the entry and main workspace views, capture your unfiltered read: what the product claims to do, the first three elements that pull the eye, and whether the path to first value is obvious without outside context.
+Try the running product before reading its implementation. Knowing the route or database name can make an obscure control seem obvious. On entry and in the main workspace, capture what first draws your eye, what the product appears to offer, and where you would go next. If you already know the product, acknowledge that limit.
 
-Inspect repository code, network payloads, or configuration only **after** finishing the live walkthrough, and only to distinguish an unbuilt capability from a broken implementation, confirm a root cause, or inspect a state blocked in the live environment. Keep live user observations strictly separated from post-walkthrough source checks.
+Use [the web exploration guide](references/web-exploration.md) for browser work. Prefer `ego-lite` when available and use another live browser if needed. Record any difference in profile, session, or rendering that affects the findings. For a CLI or API, use the real command or endpoint, including relevant interactive, piped, and error paths.
 
-Leave product code, shared data, and shared browser profiles intact: use reversible or clearly scoped synthetic records during write flows, and never edit source code, mutate shared production state destructively, or clear shared browser cookies/storage without explicit user authorization.
+Keep the walkthrough within the authorized account and environment. Use reversible, clearly identified trial records where writes are permitted. Preserve product code, shared records, browser storage, and user-owned tabs. Pause at sensitive actions outside the granted scope and record where the journey ended.
 
-## Prefer ego-lite on web surfaces, falling back cleanly
+## Follow the work beyond the first success
 
-A shared real browser preserves true font rendering, viewport density, signed-in session state, and live human handoffs that isolated test runners miss. On web targets, **prefer `ego-lite` (`ego-browser`) first** whenever available — run `ego-browser skill` before the first browser call, reuse one `TaskSpace`, protect shared cookies and user tabs, and use `handOff()` when unprovided credentials, SSO, 2FA, CAPTCHA, payment, or browser permission prompts require the user.
+Carry realistic material through the steps that matter for this product. A report generator might produce a convincing chart yet leave the user unable to correct a label or export the result. Try the downstream task. Use long names, awkward text, empty lists, or realistic record volumes where they expose a limitation.
 
-When `ego-lite` is absent or unavailable in the current environment, fall back pragmatically to the strongest available live browser tool (such as `agent-browser`, a browser MCP server, or Playwright/Chromium automation) rather than stalling — recording which driver ran and any session or rendering caveats (such as a clean unauthenticated profile). Report a browser blocker only when *no* live browser runtime can reach the target, never fabricating visual or interactive claims from JSX/CSS alone. Read [references/web-exploration.md](references/web-exploration.md) when operating web targets. On CLI or API surfaces, execute the real binary or endpoints across interactive TTY, piped non-TTY, and error paths.
+Repeat the core task enough to distinguish the cost of learning from friction that returns every time. Count steps or interruptions where that explains the cost. Check what happens after invalid input, a slow or lost response, a reload, or Back. Exercise keyboard and relevant viewport changes. Reproduce surprising failures from a known state when safe and save the evidence while the context is fresh.
 
-## Stress full value loops from cold start to operator speed
+After the live walkthrough, inspect source, configuration, or network details if they could distinguish an absent capability from a broken one. Keep that diagnosis separate from what a user actually experienced. When a surface is inaccessible, identify the blocker and limit claims to what you saw.
 
-Clicking top-level nav tabs only proves routes mount. Exercise the product from two distinct postures: a **first-time user** trying to reach real payoff unassisted, and a **repeat operator** running the core loop ten times in a row where modal friction, focus resets, and missing shortcuts compound.
+## Explain what earns space and what gets in the way
 
-Carry realistic, messy domain inputs (long titles, multi-line text, edge characters, zero/large counts — never `test` or `foo`) through the full object lifecycle: create -> inspect -> edit -> search/filter -> export/share -> delete/undo. Deliberately probe empty states, zero-result searches, invalid submissions, slow/failing requests, mid-flow browser reloads and Back navigation, keyboard-only operation, and desktop vs mobile viewports where applicable. Reproduce interactive bugs once from a clean prior state to confirm them, logging findings and artifact paths incrementally as you go.
+Use [the critique lenses](references/critique-lenses.md) to connect functional gaps, interaction costs, visual hierarchy, information density, and generic design choices to the job at hand. A large welcome banner that pushes urgent records below the fold deserves a report about lost visibility. Show the viewport and say what belongs in that space.
 
-## Judge directly across the five product lenses
-
-Zero console errors does not mean a good product. Evaluate every exercised journey across five lenses, calibrating severity with [references/critique-lenses.md](references/critique-lenses.md):
-
-- **Functional design**: Does the feature set close the user's real job end-to-end, or stop at a demo happy path? Call out missing table-stakes links, dead-end outputs, backend-shaped navigation, and hollow features or panels that should be cut or demoted.
-- **Interaction and flow**: Count clicks, modal hops, scroll jumps, and memory bridges across screens. Audit async state lifecycles, draft/filter survival across reloads, undo vs named destructive confirmation, and keyboard/bulk speed on repeat workflows.
-- **UI and visual craft**: Test whether visual weight matches task priority, and check cross-screen token coherence (type scale, spacing rhythm, radii, contrast, non-hover signifiers, responsive integrity).
-- **Information density**: Judge density relative to surface mode — flag **starvation density** (puffy cards, hero banners, modal-hidden attributes, wasted above-the-fold space) on daily operator views, and **overload density** (unchunked option walls, premature advanced flags, chrome noise) on onboarding or infrequent decision views.
-- **AI slop**: Apply the studio test — would a deliberate product team choose this styling, structure, and copy for *this* domain? Call out unmotivated generator tells across visuals, layout templates, and vaporware/happy-talk microcopy, distinguishing brand-owned choices from stacked defaults.
-
-## Deliver candid, ranked fixes backed by runtime proof
-
-Skip diplomatic fluff and vague taste notes ("clean up layout", "improve UX"). State plainly what earns its keep, what hurts comprehension, speed, or trust, and what to **cut, merge, redesign, or rewrite**.
-
-Order findings `P0` -> `P3` by user and product impact. Anchor each finding in the user job, exact route/command, captured runtime proof (screenshots, snapshots, DOM/network/console signals), causal harm, and a concrete replacement — down to the exact flow restructure, table/layout change, feature cut, or rewritten label. Use [templates/DOGFOOD-REPORT.md](templates/DOGFOOD-REPORT.md) for full critiques, scaling tightly when scoped to a single flow.
+Give a candid verdict in the user's language. Rank findings from P0 to P3 by impact. Pair each with a route or command, evidence, the consequence for the user, and a specific change. Identify what to preserve as well as what to cut, merge, or rewrite. Use [the report template](templates/DOGFOOD-REPORT.md) for a full critique. A focused review can lead directly with the finding.
 
 ## Done when
 
-The live product has been driven end-to-end across core jobs and edge states (preferring `ego-lite` on web targets when available, or a documented live browser fallback otherwise, while leaving product code and shared profile data intact); feedback covers functional design, interaction, UI craft, information density, and AI slop with blunt, `P0`–`P3` ranked, actionable replacements; every claim cites captured runtime evidence cleanly separated from any post-walkthrough source check; and any blocked surface or role is stated explicitly alongside what unlocks it.
+The reader can reproduce the most important issues, see which journeys reached a usable result, and choose what to fix first. Each finding rests on live evidence, with any additional diagnosis and gaps in coverage clearly identified.

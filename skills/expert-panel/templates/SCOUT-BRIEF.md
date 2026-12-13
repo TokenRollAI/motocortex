@@ -1,29 +1,25 @@
 # Scout brief template
 
-The blind scout checks the lead's field list against a view that never saw the wish's wording. Give it only what is below. Leave out any mechanism the user suggested, the lead's own list, and the plan.
+Share the outcome and deliberate constraints in a fresh context. Keep your plan, initial list of fields, and optional suggestions private so the scout has a chance to see something different.
 
 <scout-brief-template>
-# Scout: which fields bear on this goal
+# Which fields could change this outcome?
 
 ## Context
 
-<What the product is, who uses it, and any domain terms needed to understand the goal. Two or three sentences.>
+[Product, who uses it, and any unfamiliar terms.]
 
-## Outcome wanted
+## Desired outcome
 
-<The result the user wants and for whom, stated without any mechanism for achieving it.>
+[What should change for the user and why.]
 
-## Limits
+## Commitments
 
-- <A limit the user set on purpose, reworded only as far as needed to stand alone>
+[Constraints the user actually chose.]
 
-## Your task
+## Independent assessment
 
-Reason from this brief alone; do not read files or search.
+Work from this brief alone. Leave the workspace and external sources unopened so the current plan cannot steer your answer.
 
-1. Name the fields of expertise that bear on this outcome, including ones a non-specialist would not think of. For each: one sentence on why it bears, and one on what it could change about what gets built.
-2. Name three to five materially different directions the best people across those fields might take, each in one sentence.
-3. Name earlier products or disciplines that already solved this shape of problem.
-
-Return a plain list under those three headings, at most 400 words. No preamble.
+Identify the fields that could materially change the result, including perspectives easy to overlook. Explain what each might change. Sketch distinct approaches worth considering and point to relevant precedents as leads to check. Keep the comparison short enough for the lead to spot a missing perspective.
 </scout-brief-template>

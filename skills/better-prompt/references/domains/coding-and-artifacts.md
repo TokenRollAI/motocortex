@@ -1,13 +1,11 @@
-# Coding and Artifacts
+# Coding and artifacts
 
-Covers software changes, web interfaces, documents, spreadsheets, slides, and other buildable deliverables. Write the prompt like a senior engineering brief: crisp behavioral invariants and executable acceptance, leaving codebase exploration and local implementation mechanics to the agent.
+Describe the change where someone will notice it. For software, name the entry point, the action, and the result that should survive a reload or a second request. For a report, spreadsheet, or slide, say which comparison the reader needs to make and which numbers or relationships they must be able to check.
 
-## Specify contracts, reuse boundaries, and runnable proof
+Point to the project's conventions, components, schemas, and examples. Explain where compatibility depends on a file, library, or exact output. Leave incidental implementation choices open. Separate local work from any permission to commit, publish, deploy, or change shared data.
 
-Point the agent to authoritative repo context (existing architecture, design tokens, schemas, conventions) rather than pasting stale copies into the prompt, and require reusing established patterns unless the task explicitly replaces them. Constrain libraries or file paths only when external compatibility demands it; otherwise specify observable behavior, edge/error semantics, performance/security bounds, and explicit non-goals (no drive-by refactors, speculative abstractions, or unrequested features).
+## A useful test of the brief
 
-Define completion through real execution — unit/integration suites, typechecks, builds, CLI runs, or live render/browser walkthroughs — never "self-review" prose. State authority boundaries clearly (local edits and tests vs commits, pushes, deployments, or external mutations) so authorized work flows uninterrupted without redundant permission prompts. When an environment blocks a check, require naming the exact skipped verification rather than implying pass.
+"Fix duplicate receipts" leaves open whether two legitimate purchases can each get a receipt. Ask for one receipt per purchase, including when a response is lost and the same request is retried. Check both cases through the real caller.
 
-## Discriminating checks
-
-Verify end-to-end scenario completion, diff containment within scope and repo conventions, actual execution of build/test/render verification, edge and regression handling, and absence of unrequested features or abstractions.
+Choose proof suited to the artifact, such as a focused regression test, build, recalculation, rendered page, or live walkthrough. Compare the result with what was requested, preserving adjacent behavior. Name any check the environment prevented.

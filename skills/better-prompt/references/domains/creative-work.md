@@ -1,13 +1,11 @@
-# Creative Work
+# Creative work
 
-Covers ideation, copywriting, narrative, brand voice, and visual/product direction. Guard against the two twin failure modes of frontier models: **over-constrained prompts that collapse output into stiff formula, and under-fenced prompts that invent false product facts or default to generic AI clichés**.
+Give the model a reader, a setting, and a response to aim for. "Premium" could mean quiet confidence in a renewal notice or intricate detail in a product photograph. Describe the effect in context and name any decisions the creator is free to make about voice, pace, viewpoint, composition, or color.
 
-## Partition hard invariants from open creative space
+For revisions, explain what the original already gets right. A request to shorten a founder's note might preserve its first-person voice and one specific anecdote while leaving the opening and order open. A revealing example can convey the desired restraint more naturally than a list of banned words.
 
-Separate constraints into three explicit zones: **non-negotiable facts and structural bounds**, **explicit anti-patterns / clichés to reject**, and **axes deliberately open for bold choices**. Naming where the model has license to take aesthetic or tonal risk prevents safe, median-of-the-internet output.
+## Where invention belongs
 
-Translate vague taste words ("modern", "premium", "punchy") into concrete compositional levers — sentence cadence, lexical register, information density, focal hierarchy, palette tension, or point of view — without imitating named living creators. Fence factual claims strictly: invented metaphors or fictional scenarios are fair game where marked, whereas product capabilities, metrics, quotes, dates, and customer proof must never be fabricated for rhetorical punch. When editing existing copy or designs, state which voice, structure, and length invariants must survive so "tighten this" never balloons into marketing fluff.
+Identify the room for fiction or metaphor. Ground claims about capabilities, customers, quotes, dates, and results in supplied or verified material. When a claim lacks support, write around it or flag what the author needs to supply.
 
-## Discriminating checks
-
-Verify adherence to audience/medium fit and factual fences, genuine divergence when multiple directions are requested, absence of templated AI tropes/buzzwords, and preservation of voice and structure on targeted revisions.
+When several directions are wanted, check that each offers a distinct idea for this audience. Swapping adjectives while retaining the same premise gives the reader little to choose between.

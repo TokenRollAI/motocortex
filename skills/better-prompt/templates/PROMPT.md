@@ -1,53 +1,28 @@
-# Better Prompt Delivery Template
+# Prompt delivery template
 
-Include only sections that earn their place for the requested delivery. Place copy-ready instructions in the appropriate system/developer/user layer, and keep runtime configuration and evals outside the prompt text itself.
+Use the parts that help the recipient. A short request may need just the brief. If the caller assembles several message roles, place each passage where it belongs. Keep configuration and comparison cases outside the text sent to the model.
 
 <better-prompt-template>
-# Optimized Prompt
+# Prompt
 
-## Objective
+[Help this person or caller accomplish a specific outcome. Explain what they will do with the result and why it matters.]
 
-[Outcome to achieve, target audience/caller, and what defines a complete result.]
+[Give the context they would otherwise have to guess. Identify trusted inputs and describe how to handle missing or conflicting information.]
 
-## Context and trust boundaries
+[Explain what must remain true, what the model can choose, and which priority wins in a difficult case. Include permission boundaries and a safe alternative where relevant.]
 
-[Inputs provided, authoritative sources vs untrusted external data, and environmental facts.]
+[Describe the usable result in the reader's terms. Include required format, language, or evidence and an example if it clarifies a subtle distinction.]
 
-## Invariants and constraints
+# Notes for the caller
 
-- [Non-negotiable factual, scope, safety, or authorization rule — plus the causal reason it matters and fallback behavior when blocked.]
+[What changed, what stayed fixed, and what still needs testing. Identify model settings, tool permissions, caching, or schema changes that belong in the runtime.]
 
-## Decision criteria (optional)
+# Validation cases
 
-[How to weigh competing priorities, when to act autonomously vs ask, and when to stop; prescribe step order only where order itself is mandatory.]
-
-## Output contract
-
-[Required structure, precision/density, tone, and language — deferring strict syntax to runtime schemas where applicable.]
-
-## Examples (optional)
-
-[Include only minimal boundary examples needed to disambiguate subtle format, label, or tone edges.]
-
-# Runtime Notes (outside prompt)
-
-- Target model & reasoning config: [model ID / portable target, thinking budget]
-- Schemas & tool contracts: [constraints owned by JSON Schema, validators, or tool definitions]
-- Caching & context layout: [static prefix vs dynamic tail]
-
-# Validation Cases
-
-| Slice | Input trigger | Pass invariant | Regression / failure signal |
-|---|---|---|---|
-| Core path | [representative real task] | [expected behavior] | [observable failure] |
-| Hard boundary | [edge or conflicting constraint] | [expected trade-off resolution] | [observable failure] |
-| Missing ground truth | [omitted prerequisite fact] | [targeted question or explicit narrowing] | [silent fabrication or overreach] |
-| Domain hazard | [highest-risk failure mode] | [guardrail behavior] | [unauthorized action or corruption] |
-
-# Delta Summary
-
-- Preserved: [load-bearing intent and effective rules kept]
-- Cut: [redundant, conflicting, or legacy scaffolding removed]
-- Tightened: [invariants or layer fixes introduced]
-- Unverified: [hypotheses pending live eval on target runtime]
+| Input | What a good result does | What would count as a regression |
+|---|---|---|
+| [Everyday request] | [Existing behavior worth keeping] | [Lost capability] |
+| [Case that prompted the edit] | [Judgment the original missed] | [Old failure returning] |
+| [Missing or conflicting information] | [Useful partial result or targeted question] | [Unsupported certainty] |
+| [Costly edge case] | [Boundary respected] | [Specific harm or unauthorized action] |
 </better-prompt-template>

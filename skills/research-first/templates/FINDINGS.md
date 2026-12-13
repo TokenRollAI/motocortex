@@ -1,35 +1,23 @@
 # Findings template
 
-Use when research stands as its own artifact. Lead with the answer; keep sources checkable and epistemic status explicit.
+Use this for standalone research. In the reader's language, connect the evidence to the choice it changes.
 
 <findings-template>
-# Findings: <the decision this research serves>
+# [Question under investigation]
 
-## Answer
+## Recommendation
 
-<The recommendation in two or three sentences, and how confident it is.>
+[What to do, why, and how confident the evidence allows you to be.]
 
-## What would change this answer
+## Evidence that matters
 
-<The finding or observation that would overturn the recommendation.>
+[Explain the findings that shaped the answer, including what an overlooked perspective changed. Link each claim to material you inspected, with date or version where relevant. Distinguish direct observation, source verification, reported experience, and inference.]
 
-## Fields that mattered
+## What could change the answer
 
-- <Field | what a top practitioner would do here unasked | what it changes about the work>
-
-## Evidence
-
-- <Claim | source with date or version | verified in source, observed, reported, or inferred>
-
-## Evidence against
-
-- <Disconfirming finding, criticism, or failure case | source | how much it weakens the answer>
-
-## Still unknown
-
-<Open questions, and whether reading or an experiment would settle each.>
+[Where you looked for contrary evidence, what you found, and which limitations or open questions still affect the decision.]
 
 ## Next move
 
-<The prototype, benchmark, test, or decision this research feeds.>
+[Action or experiment, the result to look for, and how it would affect the recommendation.]
 </findings-template>

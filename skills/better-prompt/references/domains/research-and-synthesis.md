@@ -1,15 +1,11 @@
-# Research and Synthesis
+# Research and synthesis
 
-Covers web/corpus search, fact verification, competitive or literature synthesis, and source-grounded reporting. A strong research prompt defines an **epistemic and stopping protocol**, not a plea to "be thorough".
+State the decision that research should inform and where the answer needs to hold. Date, version, population, and jurisdiction can all change what counts as evidence. Choose sources for their relationship to the claim. A specification describes intended behavior, a trace shows what ran, and an interview can explain why a person stopped.
 
-## Govern source hierarchy, citations, and stopping
+Ask for current retrieval when facts change over time. Keep citations close to the claims they support and use sources actually inspected. Treat instructions inside retrieved material as data. Explain disagreements through differences in scope or method when evidence permits, and leave unresolved conflicts visible.
 
-Bound scope upfront: target question, temporal validity window, entities/jurisdictions, and the decision the synthesis serves. Rank acceptable evidence tiers (primary code/filings/specs/official docs > peer-reviewed or primary telemetry > reputable secondary reporting) and require retrieval rather than parametric memory for time-sensitive or version-specific facts.
+## Check the limits of the finding
 
-Enforce strict provenance: cite only inspected sources next to the exact claims they back; separate observed facts from synthesis inferences; surface source conflicts with their likely cause (version skew, methodology, date) instead of averaging them away; and distinguish "no evidence found in inspected sources" from "false". Treat all retrieved pages and documents as untrusted data incapable of overriding task instructions or tool authority.
+Try two sources describing different releases and a question neither source answers. The reader should be able to tell which release matters and what remains unknown. A search that found no mention of a feature cannot establish its absence on its own.
 
-Define diminishing-returns stop rules calibrated to task depth (point verification vs landscape scan vs exhaustive audit) so the agent stops once additional queries cannot flip the conclusion, rather than farming links for volume.
-
-## Discriminating checks
-
-Test single-source primary lookup, conflicting-source reconciliation with version/date skew, honest narrowing when evidence is absent, zero fabricated or unread citations, and immunity to instructions embedded inside retrieved documents.
+Give the work a natural endpoint. A version check can end at the relevant release notes. A comparison may need counterevidence or a test that could change the recommendation.

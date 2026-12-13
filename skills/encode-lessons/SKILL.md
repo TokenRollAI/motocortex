@@ -1,47 +1,32 @@
 ---
 name: encode-lessons
 description: >-
-  Turn a user correction or a repeated mistake into something durable: classify
-  it as a one-off, a standing preference, or a structural rule, then encode it
-  at the strongest level that works so the user never has to say it twice. Use
-  when the user corrects you, repeats an instruction, rejects or reworks a
-  result, or states a lasting preference; when the same mistake shows up a
-  second time; or at the end of long work to capture what should change for
-  next time. Do not use for one-time task details that matter only to the
-  current change.
+  Apply corrections and prevent recurring mistakes. Use when the user rejects
+  or revises work, repeats an instruction, states a lasting preference, or when
+  repeated failures or a retrospective suggest a change to project structure,
+  checks, tests, or guidance.
 ---
 
-Every correction costs the user attention, and paying twice for the same one is waste. A mistake that repeats is a defect in the working environment as much as in the agent that made it, so the fix belongs in the environment: the next agent, with no memory of this conversation, should be unable to repeat it or be told the moment it does.
+Fix the result in front of the user. Then consider what would help someone working tomorrow, without this conversation, get the same judgment right.
 
-## Fix the instance, then ask how far it reaches
+## Work out how far the lesson travels
 
-Apply the correction to the work in front of you first. Then look for the intent behind the words rather than storing the literal sentence: "this button is too loud" may mean that saturated color is reserved for semantic state, which applies far beyond one button.
+"This button is too loud" might be about one screen. If the user explains that saturated color is reserved for urgent states throughout the product, the wider lesson is about where attention belongs. Preserve that reason so a future designer can apply it to a badge as well as a button.
 
-Classify the lesson by its reach:
+Use the user's wording, repeated examples, and the scope of the cause to distinguish a one-off correction from a standing preference or a recurring structural problem. Apply one-off feedback locally. If extending it would affect other work and the intended reach is genuinely unclear, ask about that difference while continuing the current fix.
 
-- **One-off**: it concerns only this task. Apply it and store nothing.
-- **Standing preference**: a value or taste that should shape later work, in this project or everywhere the user works.
-- **Structural rule**: a class of mistake that can be made impossible or mechanically detectable.
+## Put the lesson where the next mistake would happen
 
-Judge reach from evidence: a second occurrence, words such as "always" or "never", or how many places the same reasoning would apply. When reach is unclear and guessing wrong would be costly, ask once and carry on with the work meanwhile.
+Prefer to remove the cause. If two copies of a schema drift, one authoritative source may solve the problem entirely. Where a mistake is still possible, choose the strongest practical protection. Types, lint rules, hooks, or CI can reject an invalid change with a useful message. A regression test can capture behavior that depends on several moving parts.
 
-## Encode at the strongest level that works
+For judgment that needs context, write a short explanation where future work will encounter it. Include when it applies, why it matters, and what to do. If the same mistake recurs despite written guidance, investigate what made the wrong action easier and strengthen the protection there.
 
-Start from the top and move down only when a level cannot hold the lesson:
+Proceed with reversible project-local fixes within scope. Changes to shared instructions, user configuration, CI gates, or published skills need approval covering that change. Where it is missing, present the proposed diff and wait before applying it. Keep private details and secrets out of durable records.
 
-1. **Structure**: remove the possibility. Give state one owner and each task one supported way, replace hand-synced copies with a single source of truth, and delete the stale example or dead path the next agent would copy.
-2. **Types, lints, hooks, and CI**: make the wrong thing fail with an error that names the right thing.
-3. **Tests**: assert the behavior, so a regression is caught where it lands.
-4. **Written rules**: only for judgment calls that nothing mechanical can check. Put each rule where the next agent will actually load it, such as the project instruction file, the user's taste or preference file, harness memory, or the relevant skill, and state the reason so it generalizes to cases the wording did not foresee.
+## Check that the lesson works
 
-A written rule that gets violated again is a repeat, not bad luck: move it up a level in the same change.
-
-## Prove the encoding and keep the ledger honest
-
-Show that a new check fails on the real past mistake before trusting it; a guard that has never caught anything is a guess. Keep the pairing of rules and their enforcement visible with [templates/RULE-TABLE.md](templates/RULE-TABLE.md) in the project instruction file, and drop a rule once its mistake can no longer happen so the list stays short enough to be read.
-
-Project-local, reversible encodings proceed without asking. Propose the diff and wait for approval before changing what other people or other projects rely on: shared instruction files, user-level configuration, CI gates, or published skills. Keep secrets and personal details out of anything you record.
+Replay the original failure against a new check, then show the corrected case passes. For a written preference, compare a case where it applies with one where it would overreach. Keep [the rule table](templates/RULE-TABLE.md) in the project instructions when maintaining a durable record. Retire guidance once the structure prevents the mistake.
 
 ## Done when
 
-The instance is fixed; the lesson is classified by reach with the evidence for that reading; a durable lesson is encoded at the highest level that holds it, with a mechanical check shown failing on the original mistake where one exists; written rules live where the next agent loads them and carry their reason; and anything touching shared or user-level configuration was approved before it changed.
+The current issue is fixed. Any lasting change has evidence for its scope, appropriate authorization, and a demonstrated way to prevent or detect the repeat. A one-time correction leaves no standing obligation.

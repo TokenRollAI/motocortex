@@ -1,21 +1,13 @@
-# Model and Runtime Adaptation
+# Adapting a prompt to its runtime
 
-Load this when targeting a named model, migrating between model families or snapshots, or untangling prompt prose from API configuration. Vendor capabilities and parameters shift quickly; verify specifics against current official docs rather than relying on memorized folklore.
+Keep the requested model and the task fixed while diagnosing a prompt. Check the current documentation for that model and endpoint before relying on a setting or assuming a behavior transfers across versions. Useful starting points include [OpenAI's reasoning guidance](https://developers.openai.com/api/docs/guides/reasoning), [Anthropic's prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), and [Google's prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies).
 
-## Verify target-model behavior from primary docs
+## Choose where a requirement belongs
 
-Look up the exact target model's official prompting, reasoning/thinking, tool-calling, and structured-output documentation. Keep the user's chosen model identifier intact rather than silently substituting another tier or vendor; offer model alternatives outside the prompt only when cost, latency, or capability trade-offs materially warrant it. Flag undocumented behaviors as hypotheses requiring empirical check.
+Use the prompt to explain why a distinction matters. A schema can require a nullable price. The prompt can explain why an unquoted price should remain unknown even if a similar product has a public price.
 
-## Assign each control to its native layer
+Use supported runtime controls for reasoning effort, output limits, and tool schemas. Explain which information to preserve if space runs short. Enforce permissions, sandbox boundaries, and business rules in the host or service. If the runtime caches matching prefixes, place stable shared material together and keep changing session details separate.
 
-Stop forcing prompt prose to do work the API or host runtime enforces deterministically:
+## Compare one change at a time
 
-- **Reasoning / thinking effort**: governs internal search and deliberation depth — tune via API config rather than prompt incantations.
-- **Output / verbosity limits**: bound length via runtime budgets while using the prompt to specify *information priority* under compression.
-- **Structured outputs and tool schemas**: enforce syntax, types, and enums in JSON Schema; reserve prompt space for semantic edge cases, nullability meaning, and precondition logic.
-- **Authorization, sandboxing, and business invariants**: enforce in host code and server validators; prompts guide agent judgment, never replace access control.
-- **Prompt caching**: keep static instructions, schemas, and reference context in a byte-stable prefix; append volatile session state, timestamps, and user turns last.
-
-## Migrate with attributable baselines
-
-Hold inputs, tools, and eval criteria constant when isolating whether a behavioral shift came from the model upgrade, runtime settings, or prompt edits. Strip compensations written for older, weaker models — repetitive tool-call reminders, rigid scratchpad templates, defensive formatting threats — and replace them only where the new model demonstrates an actual failure on the baseline set. Keep vendor-specific quirks in thin adapter notes outside the portable core.
+Keep a baseline with the model identifier, inputs, settings, tools, and expected outcomes. When migrating, try the existing prompt on the new model before changing wording. Check whether old reminders still help, especially around tool use and repeated verification. Keep model-specific advice separate from the portable brief and mark assumptions that need a live comparison.

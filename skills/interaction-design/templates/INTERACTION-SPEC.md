@@ -1,52 +1,41 @@
-# Interaction Specification Template
+# Interaction specification template
 
-Write in the user's language, scoping strictly to touched flows and omitting inapplicable sections. Reference existing design-system components by name; for CLIs, swap visual/responsive sections for stream routing, exit codes, `--json` contracts, and TTY vs non-TTY behavior. Keep unresolved decisions explicit rather than papering over them with guesses.
+Describe the touched flows in the user's language. Select the sections that explain meaningful behavior. For a CLI, cover streams, exit codes, structured output, and interactive and piped use in place of visual layout.
 
 <interaction-spec-template>
-# [Feature or Surface]: Interaction Specification
+# [Feature] interaction specification
 
-[Scope, target platforms, reused design-system conventions, and related existing flows]
+[Who uses it, on which surfaces, what they need to accomplish, and the cost of a mistake.]
 
-## Users, jobs, and accelerators
+## The main task
 
-- Personas & frequency: [who operates this, how often, expertise range]
-- Primary job & failure cost: [outcome required and blast radius of mistakes]
-- Expert path: [shortcuts, command palette, bulk ops, URL/CLI/API automation]
+[Follow a realistic action from entry to its visible result. Name the objects, familiar terms, default choices, and existing components that make it easy to start.]
 
-## Domain objects and navigation
+[Explain what becomes faster with repeated use, such as bulk selection, commands, or shortcuts.]
 
-[User-facing objects, canonical terms, URL/state persistence, and how each view answers where-am-I / what-is-here / what-next.]
+## What happens during the action
 
-## Flows and state preservation
+| Action | While waiting | On success | If rejected | If the outcome is unknown |
+|---|---|---|---|---|
+| [Verb and object] | [Feedback and duplicate prevention] | [Visible result and supported undo] | [Correction with input preserved] | [Reconciliation or safe retry] |
 
-[Entry -> steps -> landing state for each touched flow, specifying what survives errors, reloads, and Back navigation (drafts, filters, selection, scroll).]
+[Explain what people can still do on first use, with empty or partial results, or when slow, offline, or missing access. Describe what survives errors, reloads, and Back.]
 
-## Action state machines
+## Consequences and control
 
-| Action | Immediate signifier | Pending | Success | Definite failure | Unknown / timeout | Reversibility & backend support |
-|---|---|---|---|---|---|---|
-| [verb + object] | [ack] | [local lock & indicator] | [in-place feedback] | [inline error & preserved input] | [reconcile rule / idempotency] | [undo, preview/diff, or named confirm] |
+[Which actions are reversible, what the service guarantees, and where a preview, confirmation, or handoff protects the user. For AI results, show how people inspect sources and correct part of the output.]
 
-## View states
+## Presentation and access
 
-[Behavior across reachable states: first-use, empty, loading, partial, full, slow, offline, permission-denied, partial-failure.]
+[What stays in view, what appears on selection, and how the layout handles narrow screens and long translations. Include concrete labels and error text.]
 
-## Safeguards, density, craft, and accessibility
+[Keyboard and pointer paths, focus, status announcements, target sizes, alternatives to dragging or color, and reduced motion.]
 
-- Subtraction & anti-bloat: [controls/options kept out of the primary viewport, command/drawer indexing, opinionated defaults chosen]
-- Density & anti-slop craft: [Operate vs Onboard density target, calm chrome vs semantic status color, specific outcome verbs]
-- Destructive / external side effects: [blast radius, undo vs named confirmation, agent approval/takeover gates]
-- Microcopy & i18n: [canonical labels, inline error phrasing, text-expansion/locale rules]
-- Accessibility & input modes: [semantic elements, focus order, full keyboard path, live announcements, single-pointer non-drag path, target sizing, reduced motion]
-- Responsive / AI behavior (if applicable): [viewport adaptation; provenance, object-landed output, and local AI repair]
+## Open choices
 
-## Principle trade-offs and open forks
+[What the proposed design optimizes for, any unresolved trade-off, and the work it affects.]
 
-[Explicit choices made where heuristics collided, plus unresolved user/stakeholder decisions and what each blocks.]
+## How to verify
 
-## Live verification checklist
-
-- [Cold primary path + keyboard-only completion]
-- [Empty, slow, definite-error, and unknown-timeout recovery with zero data loss]
-- [Destructive undo or named-consequence confirmation verified]
+[Live task and expected result. Include the relevant failure and recovery paths, saved state, repeat use, and input modes.]
 </interaction-spec-template>

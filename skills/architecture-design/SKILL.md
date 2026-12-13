@@ -1,45 +1,32 @@
 ---
 name: architecture-design
 description: >-
-  Design or review software architecture and technology choices from business
-  invariants, workload scenarios, state ownership, constraints, and credible
-  change vectors. Use when defining system or module structure, service, data,
-  or integration boundaries, consistency and failure semantics, technology
-  selection, or migration paths, or when diagnosing over-engineering, leaky
-  abstractions, tight coupling, or speculative extensibility. Do not use for
-  routine local implementation edits that leave boundaries and contracts intact.
+  Design or review software architecture and technology choices. Use when
+  deciding module, service, integration, or data boundaries, state ownership,
+  consistency, failure behavior, migration paths, or when investigating tight
+  coupling, leaky abstractions, speculative extensions, or unnecessary layers.
 ---
 
-Architecture decides **which commitments lock in now and which changes stay cheap later**. Its job is the simplest structure that upholds real invariants and workload demands while containing costly change behind crisp boundaries — never extra layers, single-implementation interfaces, or fashionable patterns added for symmetry.
+Help the team make a commitment it can explain and live with. Find the simplest design that protects what matters today and leaves room for the changes that would be expensive to handle later. Match the deliverable to the request. A focused review can end with a finding and its consequence.
 
-Scale depth and output to the ask: a targeted boundary review needs sharp causal findings without unsolicited refactoring, whereas a new subsystem may require an end-to-end design and a throwaway validation spike.
+## Start with a case the design has to handle
 
-## Anchor on invariants, state authority, and concrete scenarios
+Trace a real user or caller action through the existing code, schemas, dependencies, and deployment. Locate who owns the facts, who can write them, and which business guarantees have to survive a failure. Give broad goals such as "resilient" a concrete meaning by describing the load or fault and the response the caller needs. Label estimates where targets are still unknown.
 
-Extract the business invariants that must never break, the critical user and data paths, who owns writes and truth for each piece of state, and the hard operational constraints. Translate vague quality labels ("scalable", "resilient", "low-latency") into falsifiable scenarios: stimulus, scale or failure mode, and required observable response.
+Consider a booking that succeeds just before the connection drops. What identifies a repeat request? Which component can tell the caller a seat is theirs? What happens if confirmation email fails? The answers may justify a transaction around seat allocation while allowing notifications to catch up independently.
 
-Inspect the live codebase, schemas, deployment topology, and dependencies before proposing structure. Reuse proven stack primitives and platform capabilities first; depart from them only where current capabilities demonstrably fail a driving force, since migration and operational tax are real and theoretical elegance rarely pays them back.
+## Explain what each boundary buys
 
-Separate irreversible structural forks (core stack, data ownership, consistency model, external contracts, high-exit-cost vendors) from local reversible implementation details. Resolve local details yourself; bring open structural trade-offs to the user with a clear recommendation before committing dependent code.
+Draw a boundary where it protects a guarantee, contains a failure, isolates frequent change, or lets teams deploy independently. Name the cost in coordination, consistency, operation, or debugging. A wrapper around a single provider can be worthwhile when it isolates a volatile protocol. A pass-through that repeats the provider's entire API leaves the same change spread across more files.
 
-## Make every boundary and layer pay rent
+Use existing platform capabilities and team knowledge as the baseline. Consider a new service, queue, framework, or extension point when you can identify the pressure that pays for it. For future flexibility, weigh both the likelihood of a specific change and the cost of making it later. Show what stays simple if the team waits.
 
-Draw boundaries around invariant enforcement, single-writer state ownership, independent deployment or change cadence, and failure containment. State each boundary's job in one causal sentence: what invariant it guards, what churn it isolates, or what blast radius it stops.
+## Test the recommendation
 
-Audit layers ruthlessly. Pass-through wrappers, generic repositories over an ORM, and interfaces with a single foreseeable implementation add indirection without isolating anything — collapse them unless they protect a real ownership, testing, or compatibility seam. Split modules only when domain policy, infrastructure mechanics, and transport contracts repeatedly collide. Treat patterns (microservices, event buses, CQRS, plugin registries, hexagonal layers) as high-interest debt justified only when present forces pay their coordination, debugging, and consistency cost.
+Compare viable choices on the same workload, failure, and plausible change. Check current official sources for material limits, pricing, quotas, and semantics. If an uncertain technical claim drives the decision and execution is in scope, try a small benchmark or experiment against that claim.
 
-## Restrict extensibility to the credible change frontier
-
-Place extension seams only where **both** likelihood of change and cost of late refactoring are high — active roadmap commitments, volatile third-party integrations, regulatory variance, or one-way data/protocol boundaries — and name the exact variance each seam absorbs.
-
-Speculative futures are not requirements. Where change is unsubstantiated or cheap to refactor later with standard tools, write direct, cohesive code with low coupling rather than premature frameworks, config DSLs, or dead hooks.
-
-## Validate choices against real paths and current facts
-
-Compare only viable contenders against actual forces: capability fit, operational burden, failure behavior, team fluency, ecosystem health, and exit cost — then make a decisive recommendation rather than hiding behind neutral option tables.
-
-Verify version limits, quotas, pricing, and semantics against current official documentation rather than model memory. When design success hinges on an unsettled technical assumption and execution is in scope, run a minimal throwaway spike or benchmark to settle it empirically before committing production structure. Stress-test proposed boundaries by tracing a representative write path, a partial downstream failure, and a credible requirement change end-to-end; shared mutable state and hidden distributed transactions surface under trace, not on box diagrams. Follow repository ADR conventions when durable documentation is warranted.
+Recommend a direction, the downside it accepts, and what would make you reconsider. Resolve local details yourself. Before committing dependent work, bring unresolved choices about ownership, external contracts, consistency, or costly migrations to the user with their consequences. Follow the project's decision record conventions when the design needs to outlive the discussion.
 
 ## Done when
 
-The design, decision, or review resolves the architectural question directly; every boundary, layer, and technology choice traces to a concrete invariant, scenario, or constraint; critical technical claims are verified against source, official docs, or spike evidence (or flagged explicitly as unverified risks); accepted trade-offs and conditions that should trigger re-evaluation are stated plainly; and any user-owned fork required before implementation is surfaced cleanly.
+A maintainer can follow the critical path through a partial failure, identify who protects each guarantee, and explain why the proposed structure earns its cost. Evidence and open risks are distinguishable.

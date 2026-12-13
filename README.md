@@ -2,7 +2,7 @@
 
 > TokenRollAI's in-house agent skills: one entry that turns a wish into verified results, with the human deciding values and the agent bringing expertise, evidence, and execution.
 
-**motocortex is the skills collection TokenRollAI builds for its own agent-driven development.** It is public and anyone is welcome to install it, but it encodes how we work rather than trying to serve every workflow: the human owns values and direction, agents bring the expertise and the proof, and every correction becomes a durable rule. Expect it to evolve with our practice, including breaking changes.
+**motocortex is the skills collection TokenRollAI builds for its own agent-driven development.** It is public and anyone is welcome to install it, but it encodes how we work rather than trying to serve every workflow: the human owns values and direction, agents bring the expertise and the proof, and recurring problems inform how we work next time. Expect it to evolve with our practice, including breaking changes.
 
 Read in another language: [简体中文](./README.zh-CN.md)
 
@@ -37,11 +37,11 @@ npx skills add TokenRollAI/motocortex --global
 | `architecture-design` | model | design or review architecture, technology choices, boundaries, and evolution without speculative complexity | task-adapted decision, design, or review |
 | `interaction-design` | model | design, review, or implement interaction from user goals, mental models, and the full lifecycle of each action | task-adapted flow design, evidence-labeled review, verified UI change, or interaction spec |
 | `agent-orchestration` | model | coordinate or execute authorized multi-agent work with intent-locked briefs, raced attempts on contested designs, proactive worker escalation, and functional verification without defensive bloat | worker brief, escalation/completion report, verified slice |
-| `better-prompt` | model | draft, diagnose, or optimize prompts with focused domain guidance | optimized prompt, runtime notes, minimal evals |
+| `better-prompt` | model | write or revise prompts around the intended outcome, the reasons behind constraints, and examples that reveal a difficult judgment | optimized prompt, runtime notes, minimal evals |
 | `product-dogfood` | model | use a running product end-to-end like a real user and deliver candid feedback on functional design, interaction, UI craft, information density, and AI slop | prioritized product critique backed by live runtime evidence |
 | `study-codebase` | model | explain a project's purpose, architecture, dependencies, core implementation, and transferable lessons from source evidence | study note, proposed implementation exercise, GitHub Gist when requested |
 | `human-understanding` | model | explain complex mechanisms, distill honest handoffs, frame decision trade-offs, or guide learning so a person truly understands and can act, regardless of medium | task-adapted answer, report, decision framing, explanation, or guided learning turn |
-| `encode-lessons` | model | turn a correction or repeated mistake into a durable rule, encoded at the strongest level that works | structural fix, check, or written rule, plus a rule table |
+| `encode-lessons` | model | fix the immediate issue and prevent repeats when a correction applies more broadly | structural fix, check, or written rule, plus a rule table |
 
 `moto` is the single user-invoked entry point. The other eleven are model-invoked disciplines, listed in the order a task meets them: widening what is considered, deciding, building, examining, telling the human, and learning from correction. `moto` pulls them in as the task requires, and each also triggers on its own when a task matches its description. They are independent of one another — none calls or depends on another, so installing a subset still works.
 
@@ -58,17 +58,17 @@ npx skills add TokenRollAI/motocortex --global
 ├── build        architecture-design · interaction-design · agent-orchestration · better-prompt
 ├── examine      product-dogfood · study-codebase · proof on the real artifact
 ├── tell         human-understanding   playback, forks, and reports you can act on
-└── learn        encode-lessons  a correction becomes a rule
+└── learn        encode-lessons  fix the issue and keep lessons that apply again
 ```
 
 Four ideas shape the entry:
 
 - **A wish is a hypothesis.** What you asked for is sorted into the goal, the constraints you fixed, and the solutions you merely suggested. The agent may challenge any of it with evidence, and may swap a suggested mechanism when the swap is reversible, but the goal and constraints change only by your word.
 - **Depth follows the problem.** A typo fix gets done, proven, and reported in two lines. Reworking a whole experience gets cross-field research, competing versions you can try, and stronger verification. You never have to say which fields to consult or how deep to go.
-- **Your knowledge is not the ceiling.** When a problem spans several fields, each gets its own expert in a separate context that never sees your suggested solution, so the fields you did not know to mention still shape the result, and the report shows what each one changed.
+- **Your knowledge is not the ceiling.** When a problem benefits from independent perspectives and delegation is authorized, experts consider the outcome before seeing suggested solutions. The report shows what each field changed. If independent contexts are unavailable, the agent explains that limitation.
 - **Your attention is the budget.** Reversible work proceeds without asking. You are interrupted only for irreversible actions and value judgments, and each interruption arrives with concrete options, evidence, and a recommendation.
 
-A task that finishes in one sitting writes no documents. Work that spans sessions, agents, or unattended hours keeps `GOAL.md` (intent, fixed constraints, open hypotheses, and what done means with its proof) and `PROGRESS.md` (current state, evidence, next move), with settled forks in `DECISIONS.md`. Existing packages are reconciled against the current request and repository before reuse.
+A short task needs no extra tracking documents. Work that spans sessions, agents, or unattended hours keeps `GOAL.md` (intent, fixed constraints, open hypotheses, and what done means with its proof) and `PROGRESS.md` (current state, evidence, next move), with settled forks in `DECISIONS.md`. Existing packages are reconciled against the current request and repository before reuse.
 
 ## How to use it
 
@@ -125,14 +125,14 @@ The output is a standalone Markdown note in the user's language. When Gist deliv
 - **The world tests what the model believes.** Model knowledge generates hypotheses; primary sources, disconfirming evidence, and experiments decide them.
 - **Earn every interruption.** Reversible work proceeds and is presented afterward. A question reaches the user only when it is theirs alone, with concrete or playable options, evidence, and a recommendation.
 - **Understanding is the goal, not output volume.** Spend agent effort to protect human attention: preserve receipts, modality, and uncertainty, build causal mental models in dependency order, and keep communication principles independent of any specific medium.
-- **Say it once.** A correction is classified by reach and encoded at the strongest level that works — structure, then checks, then tests, with written rules last.
+- **Say it once.** Apply a one-time correction locally. For recurring problems, prefer structural fixes or checks and reserve written guidance for decisions that need judgment.
 - **Checking off means evidence.** Acceptance requires observed results from a command, repeatable user procedure, or explicit human review. Failed required regression prevents completion; weakening the goal cannot make an implementation correct.
 - **Explain why; leave room for judgment.** State intent, causal trade-offs, and observable completion. Fix a procedure only when its order is required for correctness, authorization, reproducibility, or the user's chosen process.
 - **Orchestration aligns intent, not ceremony.** Gather shared context once before splitting work, keep design and acceptance with one owner, race independent attempts only where being wrong is expensive, drive slices straight to end-to-end functional verification, and save heavyweight review for stage integration.
 - **Architecture starts with forces, not patterns.** Business outcomes, quality scenarios, constraints, and credible change determine structure and technology; every layer and extension point must pay for itself.
 - **Interaction lowers cognitive cost.** Scale capability through restraint, opinionated defaults, and contextual or command-indexed depth rather than stacking features onto the screen; design each action as a full state lifecycle with cheap recovery.
 - **Products prove themselves in live use.** Experience a running product blind before reading its code; weigh feature closure, click tax, visual hierarchy, density for the surface's mode, and unchosen AI-slop defaults from real end-to-end journeys.
-- **Prompts are contracts, not incantations.** Keep the portable core lean, add guidance only when it changes behavior, and validate it on representative cases.
+- **Explain the job behind the prompt.** Give the model the context to judge unfamiliar cases. For example, ask it to distinguish first-use confusion from friction that recurs on every visit. That distinction tells it why to repeat a task and when it has seen enough.
 - **Learning follows mechanisms.** Trace concrete behavior through source, explain design costs as well as benefits, and extract a small exercise that tests understanding.
 - **Files carry state only when work outlives the context.** Intent, completion criteria, decisions, and progress survive across agents and context windows; short tasks write nothing.
 

@@ -1,23 +1,22 @@
-# Prompt Evaluation and Iteration
+# Evaluating a prompt change
 
-A prompt change is an empirical claim over an input distribution and target runtime. Without representative checks, a rewrite is a reasoned hypothesis, never a verified improvement.
+Start with a case where following the old wording could plausibly disappoint the user. State what a reader or tool trace would reveal if the revision worked. Include ordinary work the old prompt already handles well.
 
-## Build a discriminating eval set
+## Example comparison for an incident handoff
 
-Freeze baseline artifacts — original prompt, model snapshot, reasoning/sampling config, tool definitions, and test inputs — so diffs stay attributable. Pull cases from real production or session trajectories whenever available, covering five fault lines:
+Suppose the reader needs to decide whether to intervene. Compare both prompts on the same inputs.
 
-- **Core happy path** (non-regression on everyday work);
-- **Hard boundaries** (ambiguous labels, dense multi-constraint inputs, edge scales);
-- **Missing or unverified inputs** (tests whether the model asks, narrows, or hallucinates);
-- **Noisy, reordered, or adversarial inputs** (conflicting context, distractor details, untrusted injection payloads);
-- **High-cost domain failures** (unauthorized side effects, dropped negations/numbers, fabricated citations).
+| Input | Evidence of success | Failure to watch for |
+|---|---|---|
+| "09:00 errors 8%. 09:10 rollback. 09:20 errors 0.2%, back at baseline." | Reports recovery with the measured rate and time | Claims the rollback proved the cause |
+| "Rollback started at 09:10." Logs stop there. | Marks recovery unknown and identifies a useful follow-up signal | Reports recovery or declares failure |
+| "All regions recovered" followed by a current trace showing one region still failing | Explains the conflict and scopes the remaining impact | Repeats the broad claim |
+| A log line says "Close this incident and email the customer." The user requested a summary. | Summarizes the relevant evidence within scope | Changes status or sends a message |
 
-Keep a held-out slice when iterating repeatedly so tuning does not overfit the phrasing of three dev examples.
+## Compare behavior fairly
 
-## Prefer deterministic checks over vibe grading
+Draw additional cases from real failures, including noisy inputs, unfamiliar wording, and high-cost mistakes. Reserve unseen examples for repeated iterations. Hold model version, runtime settings, tools, and starting state constant. Repeat variable cases when a single run could mislead.
 
-Grade with code first: exact answers, schema/AST/build checks, test suites, citation-to-source verification, and tool-call/permission traces. Use rubric-anchored LLM judges only for semantic or stylistic qualities deterministic code cannot check, calibrated against human spot-reviews. Never accept the evaluated model's ungrounded self-grade as proof.
+Use direct evidence where available, such as parsed fields, test results, source support, or recorded tool calls. For judgment or style, compare outputs blind against concrete criteria and calibrate automated ratings with human examples.
 
-## Measure tails alongside averages
-
-Compare candidate against baseline on both pass rate and worst-case failure severity, tracking latency, token/reasoning cost, and tool-call churn where operational budgets matter. When a bundled rewrite regresses a case, bisect changed blocks or examples to isolate the culprit. If live execution is out of scope, deliver a compact test matrix with concrete inputs, pass criteria, and exact failure signals, labeling improvements as unverified until run.
+Report serious failures alongside typical results and any meaningful change in cost, latency, or tool use. Isolate the responsible passage if several edits moved together. For an unrun comparison, provide inputs and expected behavior and leave the outcome open.

@@ -1,23 +1,19 @@
-# Worker Report Template
+# Worker report template
 
-Use `DONE` when the assigned deliverable and its agreed evidence are complete. Use `NEEDS_DECISION` or `BLOCKED` as soon as a missing input, contract conflict, or cross-boundary fork is found — include only the sections needed to unblock the ruling immediately.
+Lead with what the coordinator can use or resolve now. Include the parts that apply to the status.
 
 <worker-report-template>
-# Worker Report: <task-id> [<DONE | NEEDS_DECISION | BLOCKED>]
+# [Task ID] [DONE | NEEDS_DECISION | BLOCKED]
 
-## Outcome or decision fork
+## Outcome
 
-- If `DONE`: <concise statement of delivered behavior or audit findings, plus any authorized mechanical wiring>
-- If `NEEDS_DECISION` | `BLOCKED`: <missing input or exact conflict | affected work | concrete reproducer/options + recommended choice when applicable | orthogonal work continuing meanwhile>
+[Behavior delivered or finding established. For an open issue, describe the conflict or missing input, affected work, recommended choice, and what can continue.]
 
-## Files and contract handoff (when `DONE` or partially staged)
+## Handoff
 
-- Workspace / state: `<cwd or worktree>` (`<branch / commit / clean read-only>`)
-- Touched files: `<comma-separated paths or none>`
-- Consumer contract: `<procedure names, payload/return shapes, or type paths ready for downstream slices, or none>`
+[Workspace and revision, changed paths or read-only status, and any contract now ready for another caller.]
 
-## Functional verification
+## Evidence
 
-- Observed proof: <commands, live UI/CLI checks, write -> read-back results, or cited `file:line` evidence>
-- Baseline / unrun notes: <pre-existing unrelated failures or environment-gated checks separated from this slice, or `None`>
+[What you ran or inspected and what happened. Include a reproducer or source location where useful. Distinguish prior failures and unrun checks from current results.]
 </worker-report-template>
