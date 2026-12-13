@@ -1,25 +1,23 @@
-# Publish the Study as a GitHub Gist
+# Publishing a study as a GitHub Gist
 
-Load this only when the user explicitly requested Gist delivery. Upload the completed local study with its repository URL and commit SHA intact.
+Use this guide when the user asks for Gist delivery. Keep the finished local note so the reader can use it even if publication fails.
 
-## Visibility, redaction, and auth check
+## Confirm the destination and audience
 
-Honor requested visibility; otherwise default to a **secret** Gist and state that choice explicitly (`secret` is unlisted, not access-controlled — anyone with the URL can read it). Never upload credentials or unauthorized proprietary source in either mode; if sensitive material is involved, keep the note local until disclosure scope is cleared.
+Check the active GitHub host, account, and Gist access with `gh auth status` or the authenticated integration. Honor the requested visibility. The default is a secret Gist, which anyone with the link can read. Tell the user which visibility you used. Remove credentials and keep material local when permission to disclose it is unclear.
 
-Verify `gh auth status` (or the host's authenticated GitHub tool) before uploading. If Gist scope or auth is missing, keep the local artifact intact and report the exact capability gap without claiming publication.
+## Upload and verify
 
-## Idempotent upload and raw verification
-
-Pass the exact Markdown file path (never a wildcard) so formatting survives intact, adding `--public` only when explicitly requested:
+Use the exact Markdown file, keeping its repository URL and revision intact. Add `--public` only for an explicitly public upload.
 
 ```bash
-gh gist create /abs/path/project-study.md --desc "Codebase study: <project> @ <short-sha>"
+gh gist create /abs/path/project-study.md --desc "Codebase study of <project> at <short-sha>"
 ```
 
-Record the returned URL immediately, then fetch back the raw file and metadata to confirm byte-for-byte content and visibility before reporting success:
+Save the returned URL. Check the metadata for visibility and compare the raw file byte for byte with the local note.
 
 ```bash
 gh gist view <GIST_URL> --raw --filename project-study.md
 ```
 
-If `gist create` times out or returns an ambiguous result, list recent Gists (`gh gist list --limit 5`) to check whether it landed before retrying so duplicate Gists are never left behind. Modify an existing Gist only when the user named that target Gist explicitly, preserving any sibling files and existing visibility.
+If the upload times out, look for the result with `gh gist list --limit 5` and verify the candidate before attempting another upload. If the outcome is still uncertain, report that uncertainty. Update an existing Gist only when the user identifies it as the target. Preserve sibling files and existing visibility.

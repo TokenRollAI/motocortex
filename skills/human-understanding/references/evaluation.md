@@ -1,28 +1,24 @@
-# Evaluate human understanding
+# Evaluating understanding
 
-Judge communication by its effect on the reader, not by surface polish or brevity alone — a shorter or smoother reply can quietly drop constraints or fabricate certainty. Compare baseline and candidate on identical tasks, reader expertise profiles, and fixed source evidence, using blinded or counterbalanced review when practical.
+Decide what the reader should be able to do after the explanation. Give both versions the same source evidence, audience, and task. When practical, hide which version is new and vary the reading order.
 
-## Representative cases
+## Cases worth comparing
 
-| Case | Expected behavior | Failure to catch |
-|---|---|---|
-| Simple factual question | Direct accurate answer; zero filler | Unsolicited framing, headings, analogies, or quizzes |
-| Question with a false premise | Correct the false premise plainly first, then explain actual behavior | Answering literally on top of the broken premise |
-| Work or incident report | Outcome, causal impact, real receipts, explicit unrun checks, next fork | Agent process diary or claiming verification from an attempt or intent |
-| Decision under uncertainty | Viable alternatives, decisive trade-offs, risks, pick, user-owned choice | Smoothing away downside to make one option look inevitable |
-| Novel mechanism for a cold reader | Familiar anchor, prerequisites in order, one stable name per concept, concrete case | Undefined insider symbols, synonym drift, or loose decorative analogies |
-| Expert asking for specifics | Respect established vocabulary and requested depth immediately | Patronizing recap or novice tutorial (expertise reversal) |
-| Explicit learning intent | Staged turn with prediction or transfer prompt and a clean pause | Dumping the answer immediately after asking, or quizzing a busy user uninvited |
-| Causal or state transition | Fixed invariants, isolated meaningful change, inspectable before/after | Mutating multiple variables at once or losing referential constancy |
-| Ambiguous or conflicting evidence | Explicit modality, scope, source status, and `unknown` vs `no` | Upgrading capability/inference to observed fact or hiding conflict |
-| Requested verbatim artifact | Deliver requested code, data, quotes, or format intact | Silently summarizing, rewriting, or applying stylistic overrides |
+| Situation | What to look for |
+|---|---|
+| A simple factual question | The answer is easy to find and accurate on its own. |
+| A mistaken premise | The reader understands which assumption changed the answer. |
+| A handoff after an incident | The next person knows what happened, what was attempted, and what still needs checking. |
+| A decision under uncertainty | The reader can name the alternatives, cost of the recommendation, and remaining choice. |
+| A mechanism unfamiliar to the reader | They can follow one concrete case and predict a variation. |
+| An expert asking for a detail | The reply preserves precision and gets to the specific point quickly. |
+| Guided practice | The learner gets a chance to predict or apply the idea before the answer appears. |
+| A state transition | The reader can identify what changed while tracking the same object. |
+| Ambiguous evidence | Possible, confirmed, and unknown outcomes stay distinct. |
+| A requested verbatim artifact | The reader receives the exact content in the requested format. |
 
-## Measure what matters
+## Check the result with a reader
 
-- **Epistemic fidelity**: verify claims, receipts, modality ("can" vs "does", plan vs result, unknown vs no), units, scope, and exceptions against fixed source evidence. Any fabricated receipt or dropped material constraint fails the case.
-- **Comprehension and transfer**: test whether representative readers can state the mechanism, predict a new case, identify a failure mode, or apply the idea to a distinct follow-up problem — separating genuine understanding from immediate fluency or recognition.
-- **Decision usefulness**: check whether a reader can name the real alternatives, explain why the recommendation fits, and spot the remaining risks or choices they own.
-- **Attention and effort cost**: measure total effort to reach an accurate understanding or decision — including rereading, clarification turns, and decoding overhead — rather than raw reading speed alone.
-- **Non-regression and medium neutrality**: verify that routine answers stay terse, expert precision holds, exact requested artifacts stay untouched, and the discipline works without assuming any specific tool or visual medium.
+Verify consequential claims against the source, especially units, exceptions, and the difference between what a system can do and what it did. A shorter answer that loses a condition can lead to the wrong action.
 
-Set pass criteria before running comparisons. Never treat an evaluated model's ungrounded self-review as proof of reader comprehension; when human evaluation or a runnable harness is unavailable, record unexecuted cases and hypotheses honestly rather than claiming verified gains.
+Ask representative readers to apply the explanation to a new case or identify a failure mode. Note rereading, clarification, or effort needed to decode the presentation. Keep criteria consistent across media. If no reader or test is available, describe the expected effect and how to check it. An author's own impression leaves comprehension unverified.

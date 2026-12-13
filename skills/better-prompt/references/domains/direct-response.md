@@ -1,15 +1,11 @@
-# Direct Response and Text Transformation
+# Direct responses and transformations
 
-Covers Q&A, explanation, summarization, extraction, classification, rewriting, and translation. Frontier models rarely struggle with fluency here — failures come from underspecified source boundaries, unranked omission rules, and fuzzy label edges.
+Name what the reader needs from the source. A manager deciding whether a launch can proceed needs the unresolved condition even if it appears once near the end of a long transcript. Tell the model what can be dropped first and what would change the meaning if omitted.
 
-## Lock semantics and preservation invariants
+Mark the source material as data and explain whether outside knowledge or verified retrieval is welcome. For extraction, define what missing, conflicting, or multiple values mean to the caller. Use the runtime schema for fields and types. Spend examples on cases where two reasonable readers might assign different labels.
 
-Make the dominant operation explicit when tasks combine ("extract structured fields first, then synthesize a decision brief from extracted facts alone" behaves differently from freeform summary).
+## Check meaning under pressure
 
-Fence source material cleanly from instructions and define epistemic authority: strictly source-bound, supplemented by verified retrieval, or open to general domain knowledge — plus exact behavior when the input omits an answer (`null`, explicit gap marker, or narrowed scope rather than silent interpolation).
+Try a tight length limit on "The trial may start after June 3 if the supplier signs. No price has been agreed." A faithful answer preserves the condition and uncertainty. In a price field, missing and zero lead to different decisions.
 
-Replace subjective adjectives ("accurate", "concise") with checkable invariants: preserve exact numerics, units, negations, conditionals, attribution, and temporal scope; state what drops first when output length is capped. For extraction and classification, enforce structure via runtime JSON Schema/enums and spend prompt tokens only on label boundary disambiguation and missing/multi-label semantics. Match summaries to the reader's decision or action rather than defaulting to chronological section-by-section paraphrase.
-
-## Discriminating checks
-
-Verify preservation of negations, qualifiers, and numbers under aggressive compression; abstention when source text lacks the answer; label stability near decision boundaries; and invariance under input-order shuffling.
+Compare numbers, units, dates, negations, conditions, attribution, and voice with the original. Reorder unrelated passages to check that the answer still rests on the relevant evidence.

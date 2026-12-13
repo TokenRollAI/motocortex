@@ -1,21 +1,21 @@
-# Command-Line Interaction
+# Command-line interaction
 
-A CLI serves two callers simultaneously: an interactive human at a TTY and an unattended script in a pipeline. Optimize ergonomics for the human while keeping the machine contract additive and unbreakable.
+A command may be read by a person at a terminal or by another program in a pipeline. Keep the useful result predictable for both.
 
-## Stream separation, TTY detection, and output stability
+## Keep output composable
 
-Emit primary payloads and structured output exclusively on `stdout`; route progress, warnings, prompts, and diagnostics to `stderr` so pipelines stay clean. Check TTY status independently on `stdin`, `stdout`, and `stderr`: suppress spinners, ANSI cursor control, and interactive prompts whenever the relevant stream is non-TTY.
+Send the payload to `stdout` and diagnostics, progress, and prompts to `stderr`. Check each stream's TTY status independently so redirected output stays usable. Keep human output line-oriented and preserve field names and meanings in structured modes such as `--json`. Add fields compatibly.
 
-Honor explicit flags (`--color=always|never`) over environment defaults; otherwise disable ANSI color when non-TTY, `NO_COLOR` is non-empty, or `TERM=dumb`, and pair color with text/symbol prefixes. Keep default human output line-oriented and `grep`/`awk`-friendly without decorative box borders, and expose `--json` (or `--plain`) as a backwards-compatible contract where fields may be added but never silently renamed or dropped.
+Honor explicit color flags. Otherwise suppress ANSI color on redirected output, with a nonempty `NO_COLOR`, or under `TERM=dumb`. Keep meaning visible in text. Use cursor movement and progress animation only on an interactive display.
 
-## Exit codes, flags, and error recovery
+## Make recovery possible without guessing
 
-Fail fast on invalid inputs before mutating state, mapping distinct non-zero exit codes to actionable failure classes (usage error vs auth vs conflict vs transient network). Write human-readable errors on `stderr` naming what failed and the exact flag, command, or permission change that fixes it; gate raw stack traces behind `--debug` or `--verbose`, and never auto-execute guessed state-changing typos.
+Validate inputs before changing state. Use stable exit codes to distinguish errors scripts can handle differently, such as bad usage, missing authorization, a conflict, or a temporary outage. Name the corrective flag, command, or permission in the error. Keep traces available through a diagnostic flag and secrets out of output. Suggest plausible corrections to mistyped commands and leave execution to the user.
 
-Prefer explicit `--long-flags` over positional arguments past one or two obvious targets, honor `--` to terminate option parsing, make `--help` side-effect-free with common usage examples at the top, and document config precedence (`flags > env > project config > user config > defaults`).
+Make `--help` safe to run and lead with common examples. Use named flags for parameters whose order is hard to remember, honor `--` to end option parsing, and document the actual precedence of flags, environment, project and user configuration, and defaults.
 
-## Non-interactive safety, liveness, and signal handling
+## Respect unattended use
 
-Prompt only when `stdin` is a TTY, providing a flag equivalent for every prompt; in non-TTY or `--no-input` runs, exit immediately naming the missing flag, and never echo secrets. Scale destructive safeguards to blast radius: silent + undoable for trivial local edits, `--dry-run` + confirmation (`--yes`/`--force` in scripts) for moderate mutations, and resource-name confirmation (`--confirm=<name>`) for irreversible remote destruction — including implicit destruction such as scaling replicas or retention to zero.
+Give prompts flag equivalents. If input is piped or `--no-input` was chosen, exit with the missing information instead of waiting for a response. Make significant changes previewable with `--dry-run`. For irreversible remote changes, require confirmation tied to the affected resource, including cases such as setting retention to zero.
 
-Acknowledge slow network/disk commands within ~100ms on TTY `stderr`, bound all I/O with timeouts, handle first `SIGINT` with bounded cleanup and second `SIGINT` with immediate exit, and design mutations idempotently so re-running an interrupted command converges safely.
+Acknowledge slow work promptly on an interactive diagnostic stream. Bound network and disk waits, allow cleanup on the first `SIGINT` and immediate exit on a second, and make reruns safe after interruption. Where completion is uncertain, offer a way to inspect state before repeating the command.

@@ -1,27 +1,27 @@
 # Decisions template
 
-Maintain a compact, durable record of choices for the active goal. Update entries in place as new facts or user answers supersede earlier assumptions.
+Keep the current answer easy to find. Update the affected entry when evidence or a user decision supersedes it, preserving the reason for the change.
 
 <decisions-template>
 # Decisions
 
 ## Goal and authorized scope
 
-<Target goal and the scope of execution currently authorized.>
+[Outcome and actions covered by the current authorization.]
 
 ## Verified context
 
-<Load-bearing repository facts, constraints, and existing conventions with file or source pointers.>
+[What is known, with pointers to the relevant source or convention.]
 
 ## Settled decisions
 
-- <Choice made | rationale and accepted trade-off | authority (user instruction or delegated scope) | one-time call or standing preference>
+- [Choice, who made it, why, and the trade-off accepted. Does it apply once or set a standing preference?]
 
 ## Working assumptions
 
-- <Reversible assumption | affected work | signal or evidence that would trigger revisiting it; or `None`>
+- [Reversible assumption, what depends on it, and what would prompt a fresh look.]
 
-## Open or deferred forks
+## Open or deferred choices
 
-- <Unresolved question | why it changes the build | gated work | who decides and when; or `None`>
+- [Question, affected work, who can settle it, and when the answer is needed.]
 </decisions-template>

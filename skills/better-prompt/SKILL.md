@@ -1,49 +1,53 @@
 ---
 name: better-prompt
 description: >-
-  Draft, diagnose, or optimize system, developer, user, or agent prompts for
-  frontier models across direct response, reasoning, research, creative,
-  coding/artifact, and tool-using agent workflows. Use when a prompt is the
-  target artifact or suspect: missing, bloated, brittle, patched with
-  conflicting rules, anchored on legacy weak-model crutches, migrating across
-  models, or needing empirical evaluation.
+  Write, diagnose, or improve prompts and skills for capable models. Use when
+  drafting system, developer, user, or agent instructions, when responses feel
+  mechanical or miss the intent, when rules conflict, or when migrating models
+  or evaluating prompt changes in writing, reasoning, research, coding, or tool use.
 ---
 
-High-capability models need clear intent, causal invariants, and crisp authority boundaries — not micromanaged step scripts or defensive shouting. Every token in a prompt competes for attention: keep instructions that resolve genuine ambiguity or protect non-negotiable boundaries, and strip scaffolding the model already handles better on its own.
+Give the model the context a capable colleague would need to make good decisions on a case you haven't anticipated. Explain who will use the result, what they need to do with it, and what a mistake would cost them. Leave the route open wherever several approaches would serve them equally well.
 
-## Inspect the full call boundary before rewriting prose
+## Find the missing judgment
 
-Read the prompt alongside its surrounding system: calling code, message-role assembly, tool schemas, structured-output definitions, context injection, and existing evals or failure traces. Many "prompt bugs" are actually **layer leaks** — untrusted retrieved text concatenated into privileged instructions, ambiguous tool parameters compensated for with paragraphs of prose, or conflicting patches accumulated across incidents. Fix or name the broken layer rather than piling on stronger wording.
+Look at the actual request alongside a good result or a troublesome one. Where could a reasonable reader follow the words and still disappoint the user? A prompt asking for a "thorough incident summary" could produce a meticulous timeline while leaving the on-call engineer unsure whether to intervene.
 
-Preserve working behavior and settled user intent. Scale the intervention to the defect: a boundary bug may need one precise invariant, whereas a legacy prompt built around forced chain-of-thought scripts and contradictory negative lists warrants a clean structural rebuild. Resolve low-cost formatting or structural details via explicit assumptions; ask the user only when intent, risk tolerance, or authorization is genuinely ambiguous.
+Read what the model actually receives. A template may reintroduce a checklist the main prompt dropped. A tool may hide whether a write succeeded. Inspect relevant message roles, inserted context, tool definitions, and output schemas. Fix the cause where it lives or identify the change needed there. Preserve behaviors people already rely on.
 
-## Specify invariants and decision criteria, not rituals
+## Write the brief in the voice you want back
 
-Audit every procedural rule by asking what failure it prevents. Lock sequence only when order is required by authorization gates, causal data dependencies, compliance, or reproducibility. Everywhere else, replace rigid step checklists, arbitrary retry counts, and legacy reasoning incantations ("think step by step", ALL-CAPS threats, persona flattery) with **the target outcome, the trade-off priority when goals collide, and the observable condition for stopping or escalating**. Explaining *why* a boundary exists lets a capable model generalize accurately to unseen edge cases instead of gaming the literal example.
+Put the purpose close to the request. Explain which facts are authoritative, which constraints are fixed, and what the model may decide. Where priorities compete, describe what to protect and what can give. An observable outcome often communicates the desired depth better than a word count.
 
-Keep each rule in one canonical place. Frame expectations positively and concretely; reserve explicit prohibitions for hard authority, safety, or scope guardrails, pairing each with the required fallback action. Keep examples scarce and diagnostic — include one only when prose alone leaves a subtle format, tone, or classification boundary ambiguous, since examples strongly anchor output distribution.
+Here is how that could sound for the incident handoff.
 
-## Load domain and runtime guidance selectively
+> Help the next on-call engineer decide whether to intervene. Lead with who is still affected and what we know about recovery. Keep timestamps and units where they change that judgment. If the logs end during the rollout, say what remains unknown and which signal would confirm recovery. Include earlier events only where they explain a decision or rule out a cause.
 
-Pull in only the references matching the active task shape so unrelated heuristics do not muddy priorities:
+That brief leaves the structure open. If software consumes the summary, keep its required fields and let the schema enforce their shape. If a user asks for a timeline, preserve it.
 
-| Task shape | Reference |
+## Keep the instructions that change behavior
+
+For each prescribed step, identify the failure it prevents. Preserve order when a later action depends on an earlier result, authorization, compliance, reproducibility, or a process the user chose. For a judgment call, describe the signal that warrants action and how to tell when enough has been done. Replace requests to narrate internal reasoning with the evidence a reader can check.
+
+State a boundary where the decision arises and explain the safe path when it blocks progress. Use examples where words leave room for conflicting interpretations of tone, labels, or scope. Vary the cases if copying a single example would produce the wrong answer elsewhere. Read the examples and templates as instructions too.
+
+## Draw on the relevant guidance
+
+| What the prompt asks for | Where to look |
 |---|---|
-| Q&A, transformation, summarization, extraction, classification, translation | [direct-response.md](references/domains/direct-response.md) |
-| Math, planning, trade-off analysis, diagnosis, recommendations | [reasoning-and-decisions.md](references/domains/reasoning-and-decisions.md) |
-| Web/corpus retrieval, verification, citation, multi-source synthesis | [research-and-synthesis.md](references/domains/research-and-synthesis.md) |
-| Code, UIs, documents, data artifacts, verifiable builds | [coding-and-artifacts.md](references/domains/coding-and-artifacts.md) |
-| Tool orchestration, state mutation, long-horizon loops, untrusted inputs | [tool-using-agents.md](references/domains/tool-using-agents.md) |
-| Ideation, copywriting, narrative, brand/visual direction | [creative-work.md](references/domains/creative-work.md) |
+| Answers, extraction, classification, summaries, translation | [Direct response](references/domains/direct-response.md) |
+| Diagnosis, math, planning, recommendations | [Reasoning and decisions](references/domains/reasoning-and-decisions.md) |
+| Retrieval, verification, synthesis | [Research](references/domains/research-and-synthesis.md) |
+| Software, interfaces, documents, data | [Coding and artifacts](references/domains/coding-and-artifacts.md) |
+| Tools, delegated work, changes to external state | [Tool use](references/domains/tool-using-agents.md) |
+| Ideas, narrative, voice, visual direction | [Creative work](references/domains/creative-work.md) |
 
-When targeting a specific model, migrating across model families, or splitting prompt prose from API knobs (reasoning effort, structured outputs, cache prefixes), read [model-adaptation.md](references/model-adaptation.md) and verify against current official vendor docs. When designing or running empirical comparisons, read [evaluation.md](references/evaluation.md).
+For a named model or migration, check current official documentation and [model adaptation](references/model-adaptation.md). Keep runtime settings outside the reusable prompt.
 
-## Deliver copy-ready artifacts and test against real failure edges
+## Test the interpretation
 
-Deliver the prompt directly in the target format — updating repository files in place when requested, or using [templates/PROMPT.md](templates/PROMPT.md) when separating the portable prompt from runtime notes and eval cases helps clarity. A diagnosis-only request needs root-cause findings and surgical diffs, not an uninvited full rewrite.
-
-Never confuse cleaner prose with proven behavioral improvement. When an eval harness or model runner is available and authorized, benchmark baseline versus candidate on the same representative, boundary, and non-regression inputs before declaring victory. When live execution is unavailable, ship a compact, high-discrimination validation set — normal path, historical failure trigger, missing/conflicting context, and domain-specific overreach risk — marking behavioral gains as hypotheses until run.
+For a diagnosis, show the cause and the smallest useful correction. For a new or revised prompt, deliver ready-to-use text in the requested format, editing the source directly when requested. Use [the delivery template](templates/PROMPT.md) when a separate handoff helps. Compare old and new behavior on the same realistic inputs using [the evaluation guide](references/evaluation.md) when a runner is available and authorized. Otherwise give concrete checks and identify what remains untested.
 
 ## Done when
 
-The delivered prompt or diagnosis preserves user intent and authority, places mechanical controls (schemas, permissions, reasoning budgets, cache boundaries) in the right runtime layer, eliminates redundant or conflicting scaffolding, and backs behavioral claims with either reproducible eval results or falsifiable boundary checks.
+The prompt makes success recognizable, leaves meaningful choices open, and preserves the user's constraints. A reviewer can tell which cases would expose a regression and which improvements have actually been observed.

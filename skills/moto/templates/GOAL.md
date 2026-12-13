@@ -1,34 +1,34 @@
-# GOAL template
+# Goal template
 
-Capture what the user wants and what proves it, separating what they fixed from what is still a candidate. Keep entries checkable and free of implementation detail unless the user made it a constraint.
+Give the next person enough context to recognize a good result even if the implementation changes.
 
 <goal-template>
 # Goal
 
 ## Intent
 
-<Outcome wanted, for whom, and why it matters. Keep the user's own words where they carry the value judgment.>
+[Who wants what to change and why. Keep the user's words where they express a priority.]
 
 ## Fixed by the user
 
-- <Hard constraint, authorization, or non-negotiable, quoted or closely paraphrased | source>
+- [Requirement, limit, or authorization and where it came from.]
 
 ## Open hypotheses
 
-- <Suggested solution or assumption being treated as a candidate | evidence that would confirm or overturn it>
+- [Suggested approach or assumption and the evidence that could change it.]
 
 ## Out of scope
 
-<Adjacent work explicitly excluded so execution does not drift.>
+[Adjacent work the user excluded.]
 
 ## Done means
 
-Check an item only from evidence observed on the current state; reopen it when later edits touch what it covers.
+Check each item from evidence on the current state. Reopen it when a later edit affects that evidence.
 
-- [ ] `D-1`: <observable outcome or user case | exact command, live procedure, or human review that proves it>
-- [ ] `G-1`: <final-state gate: build, typecheck, required regression, or explicit human sign-off>
+- [ ] `D-1` [Observable outcome and the command, user action, or review that proves it.]
+- [ ] `G-1` [Required final check, regression, or human sign-off.]
 
 ## Autonomy for this goal
 
-<What proceeds without asking, what pauses for the user, and any session override such as running unattended.>
+[What can proceed independently, which decisions need the user, and any directions for unattended work.]
 </goal-template>

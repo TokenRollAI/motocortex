@@ -1,61 +1,45 @@
 ---
 name: interaction-design
 description: >-
-  Design, review, or implement user-facing interaction and modern UI/UX craft
-  from user goals, domain objects, empirical evidence, and complete action state
-  lifecycles. Use when shaping how people discover, understand, execute, or
-  recover from actions in a web or mobile app, desktop UI, data-heavy workspace,
-  CLI, or AI/agent interface: information architecture, anti-bloat feature
-  restraint, density calibration, navigation, forms, tables and search, async
-  and unknown-outcome states, error recovery and undo, microcopy and
-  localization, accelerators, accessibility, or AI-slop elimination. Do not use
-  for backend-only changes that leave user-visible states, flows, and density
-  untouched, or for a whole-product critique from live use alone.
+  Design, review, or implement how people find, use, and recover from actions
+  in web, mobile, desktop, CLI, and AI products. Use when shaping navigation,
+  forms, tables, search, visual hierarchy, density, defaults, shortcuts,
+  accessibility, microcopy, localization, loading and error states, undo,
+  or when removing clutter and generic UI patterns.
 ---
 
-Good interaction minimizes cognitive and physical cost: users see system state immediately, predict what an action will do, execute it fast, and recover cheaply when things fail. Modern UI/UX craft achieves this through **restraint, opinionated defaults, and subtraction** — never by stacking a new tab, toolbar button, card, or settings toggle onto the screen for every new feature.
+Help someone recognize where they are, predict what an action will do, and keep their work if something goes wrong. A first visit should offer an obvious way in. A frequent task should become faster with familiarity.
 
-Scope the work to the task. A review diagnoses concrete user, flow, density, and craft failures with convention-aligned fixes (including what to cut); a specification defines objects, states, and recovery completely enough to build; an implementation proves those states and ergonomics live in the running interface. Reuse existing design-system tokens, components, URL conventions, and domain terms before inventing anything, and ask the user only about forks that alter product behavior: target persona, acceptable risk, or speed-versus-safety trade-offs.
+## Design around the work people recognize
 
-## Scale power without stacking UI
+Start with the person, the object they care about, and what they came to do. Follow the same object through navigation, search, editing, and return visits. Reuse the product's vocabulary, components, tokens, and URL conventions so existing knowledge carries over.
 
-Anchor navigation, lists, search, and URLs on stable user-recognized objects — projects, issues, invoices, deployments — rather than backend services or join tables. Every view must answer *where am I, what is here, and what can I do next*, designed from user goal -> object model -> interaction pattern -> component state machine rather than outward from decorative chrome.
+Follow established platform conventions unless a clear gain for this task justifies the learning cost. Give the common case a good default. Let selection or intent reveal more tools, keeping frequent actions easy to reach by keyboard and touch. When adding a capability, consider whether it belongs beside an existing object, in a command menu, or in an inspector that preserves the surrounding work. See [modern product craft](references/modern-product-craft.md) for examples.
 
-Hold interfaces to the restraint of modern category benchmarks rather than enterprise feature-stacking (read [references/modern-product-craft.md](references/modern-product-craft.md) when shaping layouts, auditing bloat, or reviewing UI craft):
+A person comparing invoices needs aligned amounts and statuses in view at once. Someone creating their first invoice needs a clear starting point and the confidence to proceed. In the first case, simplify by removing decoration while keeping useful data visible. In the second, defer choices until the person has a reason to make them.
 
-- **Opinionated defaults + command-indexed depth (Linear)**: Commit to a clean default workflow instead of offloading indecision into sprawling settings; keep workspace chrome calm and monochrome so saturated color means real semantic state; keep primary rows dense and scannable while indexing secondary actions into `Cmd+K` and selection-aware menus instead of per-row button clutter.
-- **Single-intent entry + progressive enabling + Undo (Google Search / Drive / Gmail)**: Lead with one unmistakable primary action, reveal filters or batch toolbars only after intent or selection justifies them, and execute routine reversible actions immediately with crisp Undo rather than nagging confirmation modals.
-- **Flat primary surface + contextual inspectors (Stripe / Figma)**: Keep primary lists and canvases uncluttered; slide deep metadata into lateral drawers that preserve list context, and surface property controls strictly for the currently selected object type.
+## Match feedback to what actually happened
 
-## Resolve competing principles explicitly
+Trace each action from discovery through completion or recovery. Show how it responds to focus, hover, press, and keyboard activation. Explain how to enable a blocked action when the user can resolve it. During a wait, keep the control stable, prevent duplicate submission, and let unaffected work continue.
 
-When heuristics collide, decide by **action frequency, consequence severity, true backend reversibility, and user expertise**, stating the trade-off chosen:
+An invoice send that times out may already have succeeded. Preserve the draft and say what is known. Reconcile with the server before offering another send unless the API guarantees that retrying is safe. A definite rejection calls for a different response, such as showing the offending address with a way to correct it.
 
-- **Convention vs novelty**: Depart from platform norms only when measured task gains clearly repay the learning tax.
-- **Density vs simplicity**: Calibrate to surface mode — daily **operate** workspaces need high data density with low chrome noise (aligned tables over puffy cards), whereas **onboard/persuade** screens need chunked focus (<=4 ungrouped options) and progressive disclosure capped at two layers.
-- **Undo vs confirmation**: Verify the backend actually supports reversal (soft delete, deferred commit, compensating action) before promising undo; reserve blocking, consequence-named confirmation for mutations both severe and irreversible.
-- **Optimistic vs pessimistic updates**: Use optimistic UI on high-probability, low-risk, reversible actions with explicit failure rollback; await server confirmation when money, permissions, uniqueness, or external side effects are on the line.
-- **Honest defaults**: Preselect the user's most common legitimate intent; reject deceptive dark patterns and surface the conflict if asked to build one.
+Use optimistic updates when rollback is reliable and consequences are small. Wait for confirmation of money movement, permission changes, uniqueness checks, or external effects. Offer Undo where the backend can honor it. For severe irreversible changes, name the exact consequence before commitment. Align defaults with the user's legitimate intent and make costs and consent clear.
 
-Keep observed user behavior distinct from heuristic predictions, ranking issues by **frequency, impact, and persistence** ([references/evaluation.md](references/evaluation.md)).
+## Make recovery and access part of the design
 
-## Engineer complete state machines, including unknown outcomes
+Consider what a person can still do with no records, a slow or partial response, lost access, an offline device, or a failed save. Preserve drafts, filters, selection, and position through errors, reloads, and Back where safe. Keep secrets and one-time codes out of restored state.
 
-Every control and view is a state machine, not a happy-path screenshot:
+Use semantic controls, visible focus, useful announcements, comfortable targets, and a logical keyboard path. Provide alternatives to dragging, hover, gestures, and color. Consult [interaction patterns](references/interaction-patterns.md), [content and localization](references/content-and-localization.md), [CLI behavior](references/cli.md), or [AI interactions](references/ai-interaction.md) for the relevant surface.
 
-- **Controls**: handle `default`, `hover`, `focus-visible`, `pressed`, `disabled` (stating how to enable when user-resolvable, or hiding when permission-gated), `pending` (size-stable, double-submit locked), `success`, and `error`.
-- **Views**: handle `first-use`, `empty` (with a direct starting action), `loading`, `partial`, `full`, `slow`, `offline`, `permission-denied`, and `partial-failure` while keeping unaffected regions usable.
-- **Timeouts and dropped connections are unknown outcomes, not definite failures**: the write may already have committed. State whether local input is safe, reconcile server state before offering retry, and allow immediate retry only when API idempotency is verified.
-- **State preservation**: retain drafts, filter/sort URL state, selection, and scroll across errors, reloads, and Back navigation — clearing only secrets and one-time codes.
+## Match the evidence to the request
 
-Keep hover, touch gestures, and color strictly supplementary: pair every capability with keyboard-operable semantic markup, logical focus order, polite vs assertive live announcements, non-drag pointer alternatives, and comfortable target sizes. Load [references/interaction-patterns.md](references/interaction-patterns.md) for component mechanics, [references/content-and-localization.md](references/content-and-localization.md) for microcopy and i18n, [references/cli.md](references/cli.md) for CLIs, and [references/ai-interaction.md](references/ai-interaction.md) for AI/agent UX or AI-generated UI constraints.
+For a design, use [the specification](templates/INTERACTION-SPEC.md) to show how the flow behaves in reachable states. Explain consequential trade-offs using frequency, expertise, risk, and actual reversibility. Bring unresolved product choices to the user.
 
-## Verify touched flows in the running interface
+For a review, use [the review template](templates/INTERACTION-REVIEW.md) and [evaluation guidance](references/evaluation.md) to distinguish observed, measured, and predicted issues. Rank them by how often they arise, how much they cost, and whether they persist. Suggest concrete changes or cuts.
 
-Never sign off on JSX inspection or a static screenshot alone. Whenever a running build is reachable, operate the flows you touched in the live interface (`ego-lite` preferred on web UIs when available; interactive TTY plus piped non-TTY runs on CLIs) as both a cold first-time user and a repeat operator, with realistic messy input, keyboard-only, through empty, slow, definite-error, and unknown-timeout states and across a reload. Confirm that visual hierarchy matches the primary job and density fits the surface mode, and strip **AI slop** (unmotivated purple gradients, symmetrical 3-column icon-circle grids, nested card-in-card chrome, happy-talk banners, and vague `Submit`/`Get Started` copy).
-
-Use [templates/INTERACTION-SPEC.md](templates/INTERACTION-SPEC.md) for specifications and [templates/INTERACTION-REVIEW.md](templates/INTERACTION-REVIEW.md) for reviews.
+For implementation, exercise the changed flow in the running product. Prefer `ego-lite` when available on the web. For a CLI, try interactive and piped use. Check first use and repeat use with realistic input, keyboard navigation, recovery, and reload. Inspect the rendered hierarchy at relevant widths. Report any state you couldn't exercise.
 
 ## Done when
 
-Scoped to touched flows: **Design** delivers anti-bloat object structure, complete state machines (including unknown outcomes), backend-honored undo/confirm policies, novice-to-expert paths, accessibility semantics, and explicit principle trade-offs. **Review** ranks concrete findings by `frequency x impact x persistence`, labels `observed | measured | predicted` evidence, calls out feature bloat, density mismatches, and AI slop directly, and gives convention-aligned fixes or cuts. **Implementation** proves all specified states, keyboard paths, density/craft bar, and data-preserving recovery in the running interface (`ego-lite` preferred on web), reporting any unexercised state explicitly.
+A designer or reviewer can point to a specific action, its consequences, and a usable recovery path. For implemented changes, live evidence shows what a person can complete and what survives a failure.

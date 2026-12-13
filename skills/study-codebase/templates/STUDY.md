@@ -1,52 +1,39 @@
-# Codebase Study Template
+# Codebase study template
 
-Write in the user's language as clear, connected technical prose that stands on its own without opening links. Strip author instructions, keep epistemic labels (`inspected`, `executed`, `documented`, `inferred`) honest, and collect commit-pinned source links in the final reading route. Use diagrams or simplified pseudocode only where they clarify a non-obvious state transition or invariant.
+Write connected prose in the user's language. Let the reader follow one example without opening the source links. Keep observations, documented intent, and your interpretation distinct.
 
 <codebase-study-template>
-# [Project]: Codebase Study
+# [Project] and how it works
 
-[Repository URL, pinned commit SHA, local/dirty state if any, study date, and subsystem scope]
+[Repository URL, revision, local changes, date, and scope.]
 
-## Core thesis
+## The problem
 
-[2-4 sentences stating what problem the system solves, the central mechanism/invariant that makes it work, and its most transferable engineering trade-off.]
+[Who uses it, what goes in, and what comes out. Introduce the guarantee that makes the result useful and the main trade-off behind it.]
 
-## Problem and scope
+## How the parts work together
 
-[Target user/caller, concrete input-to-output example, and the deliberate scope boundary separating this system from adjacent tools in its category.]
+[Introduce the components by what they own. Explain which decisions belong to the project and which rely on libraries or services. Separate runtime dependencies from build and test tools.]
 
-## Architecture and dependency seams
+## Follow one operation
 
-[How load-bearing components divide state ownership and control/data flow, introduced by job before symbol name. Include a compact topology diagram only if helpful. Distinguish policy implemented here from capabilities delegated to key runtime dependencies (with version/call-site grounding in the appendix), separating runtime deps from build/test tooling.]
+[Trace a concrete example from the entry point through the important data and state changes to its effect. Explain how the system maintains its guarantee.]
 
-## End-to-end mechanism walkthrough
+[Change one condition to expose a failure or edge case. Explain what the code establishes and what you observed in a run.]
 
-[Follow one concrete operation from public entry point to final effect in connected prose: data structures, state transitions, invariants upheld at each seam, and why each step exists.]
+## What transfers to another project
 
-[Trace one revealing boundary, contention, or failure case showing how the design preserves or degrades its invariant — distinguishing static source inspection from executed verification.]
+[What made this approach worthwhile, what it costs, and when you would choose differently. Identify any inferred rationale.]
 
-## Transferable design lessons
+## A proposed exercise
 
-[For each high-signal lesson: forcing constraint -> concrete mechanism -> benefit bought -> cost accepted -> when to adopt vs avoid. Flag inferred author intent explicitly.]
+[Describe a small version of the central mechanism, the components it needs, and what to leave out. Give an input, expected output, and a boundary test that would catch a plausible mistake.]
 
-## Proposed mini-implementation
+## Limits of the study
 
-[A self-contained build proposal isolating the central mechanism and invariant — marked clearly as a proposal.]
+[Uninspected dependencies, conflicting documentation, or behavior still to verify. Explain what would settle the uncertainty.]
 
-- Input -> expected output: [concrete test case]
-- Minimal components: [smallest coherent structure]
-- Core invariant: [what must hold under stress and why]
-- Deliberate cuts: [production features/infra stripped away]
-- Falsifiable acceptance check: [happy path + one boundary probe that breaks a naive clone]
+## Source reading route
 
-## Blind spots and open questions
-
-[Uninspected third-party internals, doc-vs-code discrepancies, or unexecuted runtime assumptions that bound confidence, and what check would settle each.]
-
-## Appendix: Source reading route
-
-[Dependency-ordered reading path supporting the claims above, using descriptive links pinned to the inspected commit SHA (with line ranges only where they sharpen lookup).]
-
-1. [Descriptive commit-pinned link] — [invariant or transition it establishes and what to inspect]
-2. [Descriptive commit-pinned link] — [next causal link in the trace]
+[Give descriptive links pinned to the studied revision in the order they explain the mechanism. Include dependency versions and call sites. For local changes, name the path and symbol.]
 </codebase-study-template>

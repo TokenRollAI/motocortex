@@ -1,31 +1,27 @@
-# Interaction Review Template
+# Interaction review template
 
-Write in the user's language, keeping only concrete findings backed by a specific persona, action, and failure mechanism. Rank by `frequency x impact x persistence`, and label evidence class (`observed | measured | predicted`) explicitly so heuristic predictions are never passed off as runtime observations.
+Use the reader's language. Include the evidence needed to judge each issue and keep untested predictions distinct from observed failures.
 
 <interaction-review-template>
-# [Feature or Surface]: Interaction Review
+# [Surface] interaction review
 
-[Reviewed scope, build/revision, platforms/viewports, target personas and tasks, and evidence basis: live walkthrough, telemetry, usability sessions, or heuristic inspection]
+[Who uses it, what they were trying to do, build and platforms reviewed, and how you assessed it.]
 
-## Executive judgment
+## Recommendation
 
-[The 2-3 highest-impact issues governing task completion, error risk, or operator speed, and the overarching recommendation.]
+[What most affects completion, trust, or repeat use and which change would help most.]
 
 ## Ranked findings
 
-### [S4 | S3 | S2 | S1] [Crisp problem statement]
+### [S4 | S3 | S2 | S1] [Problem in the user's terms]
 
-- Evidence: [`observed` | `measured` | `predicted`] — [repro trace, screenshot/command, or metric]
-- Persona and trigger: [who hits this, during which task and state]
-- Failure and cost: [what breaks, stalls, bloats the viewport, or misleads, and whether it persists for repeat users]
-- Root mechanism: [missing state, feature-stacking bloat, density mismatch, AI slop, object mismatch, safeguard imbalance, or affordance gap]
-- Fix: [concrete change, subtraction/cut, or copy replacement reusing existing conventions, plus any trade-off accepted]
+[Who encounters it, when it happens, how often it recurs, and what it costs.]
 
-## Trade-offs and open decisions
+[Observed, measured, or predicted. Include the relevant path, screenshot, metric, or basis for the prediction.]
 
-[Competing principles balanced by the proposed fixes, user-owned choices required, and the smallest check that settles uncertain predictions.]
+[What causes the problem and the specific change or removal you recommend. Explain any trade-off.]
 
-## Unverified states
+## What remains open
 
-[Reachable states, input modes, viewports, or assistive paths not exercised in this pass and how to verify them.]
+[Decisions that depend on the user's priorities, states or input modes still untested, and the smallest check that could change the recommendation.]
 </interaction-review-template>

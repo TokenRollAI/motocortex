@@ -1,39 +1,29 @@
 # Decision brief template
 
-Use for a fork too large for a single message. Write it in the user's language and keep it readable in under two minutes; link to playable versions and evidence instead of pasting them.
+Use this for a choice that benefits from more room than a single question. Write in the user's language. Link to evidence and playable versions where they help the comparison.
 
 <decision-brief-template>
-# Decision: <the fork as one question>
+# [The question the user can settle]
 
-## Why this needs you now
-
-<What only you can judge here, and what is gated until you do.>
-
-## Options
-
-| | Option A · <mechanism> | Option B · <mechanism> |
-|---|---|---|
-| Try it | <link, command, or path to the playable version or demo> | <same starting state and inputs> |
-| What you get | <observable difference for the user> | |
-| What it costs | <the trade-off accepted> | |
-
-## Evidence
-
-- <Finding | how it was obtained | verified, measured, or inferred>
+[What depends on this choice and why it matters now.]
 
 ## Recommendation
 
-<The option recommended, why, and the cost it accepts.>
+[Which option you favor, the reason, and the cost you would accept.]
 
-## Still uncertain
+## Compare the options
 
-<What is not known, and what would resolve it.>
+| | [Option A] | [Option B] |
+|---|---|---|
+| Try the same task | [Link or starting point] | [Same inputs] |
+| What changes | [Observable outcome] | [Observable outcome] |
+| What it costs | [Trade-off] | [Trade-off] |
 
-## If you do not decide yet
+## What we know
 
-<What continues under which reversible assumption, and what waits.>
+[Evidence for the differences, remaining uncertainty, and what would change the recommendation.]
 
-## Already handled
+## If the choice waits
 
-<Detail settled without you, so you can skip it.>
+[What can proceed under a reversible assumption and what needs an answer.]
 </decision-brief-template>

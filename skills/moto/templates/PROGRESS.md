@@ -1,26 +1,25 @@
-# PROGRESS template
+# Progress template
 
-Keep the live summary scannable in seconds; append concise, evidence-linked deltas below as meaningful state changes occur.
+Let someone resume from the current state without reading the log. Add a short entry when the evidence, direction, or next action changes.
 
 <progress-template>
 # Progress
 
 ## Current state
 
-- Goal: <active goal>
-- Package: <path relative to repository root>
-- Status: <in_progress | blocked | complete>
-- Active focus: <current slice>
-- Verified: <`D-` and `G-` IDs satisfied, each with a short evidence pointer; invalidated or pending IDs>
-- Waiting on the user: <open fork -> gated IDs -> exact input needed, or `None`>
-- Next move: <highest-leverage unblocked action>
+- Goal: [Active goal and package path relative to the repository]
+- Status: [in_progress | blocked | complete]
+- Active focus: [What is underway]
+- Verified: [D- and G- identifiers with evidence, including checks reopened or pending]
+- Waiting on the user: [Exact input needed and the items it affects, or none]
+- Next move: [Useful work that can proceed now]
 
 ## Log
 
-### <Timestamp or increment>
+### [Timestamp or increment]
 
-- Changed: <what moved and why>
-- Verified: <IDs, command or procedure run on the current revision, observed outcome, artifact path>
-- Decided: <new choices or assumption updates; link `DECISIONS.md`>
-- Open: <remaining items, reopened checks, or blockers>
+- Changed: [What changed and why]
+- Verified: [Item, command or action, observed outcome on this revision, and evidence location]
+- Decided: [New choice or assumption and link to `DECISIONS.md`]
+- Open: [Remaining work, invalidated checks, or blockers]
 </progress-template>

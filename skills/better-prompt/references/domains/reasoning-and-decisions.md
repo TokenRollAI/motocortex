@@ -1,15 +1,11 @@
-# Reasoning and Decisions
+# Reasoning and decisions
 
-Covers math, formal logic, root-cause diagnosis, planning, trade-off analysis, and recommendations. Help the model frame the decision space and falsify weak conclusions — never script how its internal chain of thought should sound.
+Explain the decision someone faces and the constraints that make it difficult. Identify the quantities, assumptions, evidence, or key causal links they need to check the answer. Leave the model free to choose a solution method unless the user needs a particular proof or procedure.
 
-## Separate deliberation depth from visible auditability
+For example, a team comparing hosting plans may care about a strict monthly ceiling even if a more expensive plan wins on average latency. Ask for the best plan within budget and the usage level at which the recommendation changes. If usage is unknown, a break-even point may be more useful than a guess.
 
-Control internal search depth through the model's reasoning/thinking configuration rather than prompt slogans. In the prompt, specify what must be **externally auditable** in the response: governing constraints, explicit assumptions, key intermediate quantities or causal links, and independent sanity checks.
+## Check the recommendation
 
-Route arithmetic, constraint solving, data aggregation, or factual lookups to code execution or retrieval tools whenever exactness matters, while avoiding pointless tool round-trips on self-contained logic. Prescribe step order only when compliance or proof validity demands a fixed protocol; otherwise state the invariants the final answer must satisfy and let the model decompose freely.
+Use tools when exact calculations, constraint solving, or current facts matter. Compare the reported values with the tool results. Vary a decisive assumption and check that the recommendation changes for the right reason. Reordering alternatives or adding an irrelevant detail should leave it stable.
 
-For decisions under uncertainty, separate verified facts, testable assumptions, and value preferences. Require a committed recommendation with explicit conditions under which an alternative wins, rather than symmetric pro/con lists that punt judgment back to the reader.
-
-## Discriminating checks
-
-Test multi-constraint interaction with plausible distractors, stability under wording/order perturbation, agreement between tool outputs and final prose, and honest exposure of underdetermined inputs instead of invented precision.
+Separate what evidence establishes from what rests on a preference. Give the reader a recommendation, its cost, and the condition under which another option wins.

@@ -1,23 +1,21 @@
 # Open points template
 
-The lead's ledger across rounds. One row per point; update in place so the current state is readable without replaying the discussion.
+Keep one entry per consequential question so the lead can see what changed without replaying the discussion.
 
 <open-points-template>
-# Open points: <goal in a few words>
+# Open points for [goal]
 
-Round: <n>
+Round [number]
 
-| ID | Point | Positions and their evidence | Moved this round | Status |
+| ID | Question | Positions and evidence | What changed and why | Status |
 |---|---|---|---|---|
-| `P-1` | <the question in one line> | <field: position, evidence> / <field: position, evidence> | <who moved and on what evidence, or `no`> | <open, agreed, to experiment, to user, or known risk> |
+| `P-1` | [Decision affected] | [Field, claim, and source] | [New evidence or unchanged] | [Open, agreed, experiment, user choice, or known risk] |
 
 ## Settled
 
-- `P-n`: <what was agreed, and the evidence that decided it>
+- `P-n` [Conclusion and the evidence that settled it.]
 
-## Leaving the discussion
+## Still unresolved
 
-- To experiment: <point | the check that decides it>
-- To the user: <point | the two values in tension>
-- Known risk: <point | why it cannot be settled now>
+- `P-n` [Next experiment, competing values for the user to weigh, or the remaining risk and why it cannot be resolved yet.]
 </open-points-template>
